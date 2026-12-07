@@ -1,0 +1,47 @@
+<!-- STUDENT TAB: INTERACTIVE TEST / ASSESSMENT -->
+<section id="st-tab-test" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <div class="flex flex-wrap items-center justify-between gap-md border-b border-light-outline-variant pb-md">
+      <div>
+        <span class="font-label text-label-sm text-light-primary">الاختبارات والتقييمات • العلوم</span>
+        <h2 class="font-headline text-headline-md text-light-secondary">اختبار الوحدة الأولى: المادة وتركيبها</h2>
+      </div>
+      <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-mono text-label-md tabular-nums">الوقت المتبقي: 14:30</span>
+    </div>
+
+    <div class="space-y-md">
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-md">
+        <div class="font-title text-title-md text-light-secondary">سؤال 1 من 3: أي مما يلي يُعد من الخواص الفيزيائية للمادة؟</div>
+        <div class="space-y-sm">
+          <label class="flex items-center gap-sm p-md rounded bg-white border border-light-outline-variant cursor-pointer hover:border-light-primary">
+            <input type="radio" name="q1" value="wrong" class="text-light-primary" />
+            <span>النشاط الكيميائي مع الأكسجين</span>
+          </label>
+          <label class="flex items-center gap-sm p-md rounded bg-white border border-light-outline-variant cursor-pointer hover:border-light-primary">
+            <input type="radio" name="q1" value="correct" class="text-light-primary" />
+            <span>درجة الانصهار والكثافة</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-md">
+        <div class="font-title text-title-md text-light-secondary">سؤال 2 من 3: حركة جزيئات المادة الغازية تكون...</div>
+        <div class="space-y-sm">
+          <label class="flex items-center gap-sm p-md rounded bg-white border border-light-outline-variant cursor-pointer hover:border-light-primary">
+            <input type="radio" name="q2" value="correct" class="text-light-primary" />
+            <span>كبيرة جداً وحرة في جميع الاتجاهات</span>
+          </label>
+          <label class="flex items-center gap-sm p-md rounded bg-white border border-light-outline-variant cursor-pointer hover:border-light-primary">
+            <input type="radio" name="q2" value="wrong" class="text-light-primary" />
+            <span>اهتزازية محدودة في موضعها فقط</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between pt-md border-t border-light-outline-variant">
+      <button onclick="switchStudentTab('curriculum')" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-md">العودة للمناهج</button>
+      <button onclick="submitStudentTest()" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">تسليم الاختبار وعرض النتيجة</button>
+    </div>
+  </div>
+</section>

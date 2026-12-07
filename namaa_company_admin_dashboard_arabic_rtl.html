@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نماء — لوحة إدارة الشركة</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'namaa-navy': '#123B70',
+        'namaa-blue': '#0878C9',
+        'namaa-turquoise': '#12AEB3',
+        'namaa-gold': '#F2A51A',
+        'gold-container': '#FFEEDC',
+        'on-gold-container': '#452B00',
+        'success': '#27865B',
+        'on-success': '#FFFFFF',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#D98B2B',
+        'on-warning': '#343434',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#2C1600',
+        'error': '#C94C4C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410006',
+        'light-primary': '#0878C9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF1FF',
+        'light-on-primary-container': '#123B70',
+        'light-secondary': '#123B70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6E3FF',
+        'light-on-secondary-container': '#001B3E',
+        'light-tertiary': '#00696C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BAFCFF',
+        'light-on-tertiary-container': '#002021',
+        'light-surface': '#F5F8FC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#ECF0FF',
+        'light-on-surface': '#20334D',
+        'light-on-surface-variant': '#607287',
+        'light-outline': '#607287',
+        'light-outline-variant': '#D9E4EE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent RTL Company Admin Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-light-surface-container border-l border-light-outline-variant p-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-md pb-lg border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار منصة نماء للتعلم الذكي والتنمية المهارية" class="w-3xl h-3xl rounded object-contain bg-light-surface-container shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">نماء</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">إدارة الشركة</span>
+          </div>
+        </div>
+
+        <!-- Company Navigation -->
+        <nav aria-label="القائمة الرئيسية لإدارة الشركة" class="flex flex-col gap-xs">
+          <a href="#company-dashboard" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">لوحة الشركة</span>
+          </a>
+
+          <a href="#schools" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg">المدارس والعقود</span>
+          </a>
+
+          <a href="#users" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">إدارة المستخدمين</span>
+          </a>
+
+          <a href="#content" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">إدارة المحتوى</span>
+          </a>
+
+          <a href="#content-approval" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">مراجعة واعتماد المحتوى</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-xl h-xl px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md tabular-nums">
+              <span data-design-text-token="label-md">6</span>
+            </span>
+          </a>
+
+          <a href="#subscriptions" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">subscriptions</span>
+            <span data-design-text-token="label-lg">إدارة الاشتراكات</span>
+          </a>
+
+          <a href="#payments" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">المدفوعات</span>
+          </a>
+
+          <a href="#tickets" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">confirmation_number</span>
+              <span data-design-text-token="label-lg">تذاكر الدعم الفني</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-xl h-xl px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md tabular-nums">
+              <span data-design-text-token="label-md">9</span>
+            </span>
+          </a>
+
+          <a href="#operational-reports" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg">التقارير التشغيلية</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Platform Config -->
+      <div class="flex flex-col gap-md pt-lg border-t border-light-outline-variant">
+        <a href="#platform-config" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">تحديثات وإعدادات المنصة</span>
+        </a>
+        <div class="flex items-center gap-sm px-md py-sm rounded bg-light-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shield</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">سجل التدقيق مفعل</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">صلاحيات فريق الشركة</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top App Header -->
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="flex flex-col gap-xs">
+              <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary">مركز العمليات والحوكمة — نماء</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                متابعة العقود المدرسية، اعتماد المحتوى، الاشتراكات المنفصلة، وطلبات الدعم الفني.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm h-3xl px-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_business</span>
+              <span data-design-text-token="label-lg">إضافة عقد مدرسة</span>
+            </button>
+
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-3xl h-3xl rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="تنبيهات جديدة" class="absolute top-xs left-xs inline-block w-sm h-sm rounded-full bg-namaa-gold"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Company Content -->
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto flex flex-col gap-2xl">
+
+          <!-- Row 1: Platform KPIs -->
+          <section aria-label="المؤشرات التشغيلية" class="grid grid-cols-1 md:grid-cols-4 gap-xl items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">المدارس المتعاقدة</span>
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">14</h2>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">عقود سنوية سارية في مصر</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">اشتراكات المناهج التعليمية</span>
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">1,280</h2>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">أفراد + حسابات مدارس</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">اشتراكات تنمية المهارات</span>
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">645</h2>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-tertiary-container text-light-on-tertiary-container">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">اشتراك منفصل بتجديد يدوي</span>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">تذاكر الدعم المفتوحة</span>
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">9</h2>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-warning-container text-on-warning-container">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تشمل 4 طلبات تغيير جهاز</span>
+            </article>
+          </section>
+
+          <!-- Row 2: Content Review & Approval Queue + Support Tickets -->
+          <section aria-label="الاعتماد والدعم الفني" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+            <!-- Content Review Queue (2 cols) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-2 h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-lg">
+                <header class="flex flex-wrap items-center justify-between gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">قائمة مراجعة واعتماد المحتوى</h2>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      لا يُنشر أي درس أو نشاط للطلاب إلا بعد مراجعته واعتماده من المراجع المختص.
+                    </p>
+                  </div>
+                  <a href="#content-approval" class="font-label text-label-md text-light-secondary hover:underline">
+                    <span data-design-text-token="label-md">عرض كل العناصر</span>
+                  </a>
+                </header>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right border-collapse">
+                    <thead>
+                      <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                        <th class="py-sm px-md font-label text-label-md">عنوان المحتوى</th>
+                        <th class="py-sm px-md font-label text-label-md">القسم</th>
+                        <th class="py-sm px-md font-label text-label-md">المُعد</th>
+                        <th class="py-sm px-md font-label text-label-md">الحالة</th>
+                        <th class="py-sm px-md font-label text-label-md">الإجراء</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant">
+                      <tr>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">فيديو: جمع وطرح الأعداد النسبية</td>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">المناهج التعليمية</td>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">د. أحمد فتحي</td>
+                        <td class="py-md px-md">
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">قيد المراجعة</span>
+                          </span>
+                        </td>
+                        <td class="py-md px-md">
+                          <a href="#approve-1" class="font-label text-label-md text-light-secondary hover:underline">فحص واعتماد</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">مسار: التغلب على تشتت الانتباه</td>
+                        <td class="py-md px-md font-body text-body-md text-light-tertiary">تنمية المهارات</td>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">أ. نهى سالم</td>
+                        <td class="py-md px-md">
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">قيد المراجعة</span>
+                          </span>
+                        </td>
+                        <td class="py-md px-md">
+                          <a href="#approve-2" class="font-label text-label-md text-light-secondary hover:underline">فحص واعتماد</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">ملخص PDF: تركيب المادة</td>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">المناهج التعليمية</td>
+                        <td class="py-md px-md font-body text-body-md text-light-on-surface">أ. كريم عادل</td>
+                        <td class="py-md px-md">
+                          <span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">معتمد ومنشور</span>
+                          </span>
+                        </td>
+                        <td class="py-md px-md">
+                          <a href="#history-3" class="font-label text-label-md text-light-secondary hover:underline">السجل</a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                  يتم حفظ سجل الإصدارات واسم المراجع لكل تعديل.
+                </span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-3xl px-lg rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">فتح قائمة المراجعة</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Support Tickets & Device Change Approvals -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-lg">
+                <header class="flex items-center justify-between gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">تذاكر الدعم وطلبات الأجهزة</h2>
+                  <a href="#tickets" class="font-label text-label-md text-light-secondary hover:underline">الكل</a>
+                </header>
+
+                <ul class="flex flex-col gap-md">
+                  <li class="p-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">طلب تغيير جهاز طالب</span>
+                      <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">جديد</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">حساب فردي • سياسة الجهاز الواحد</span>
+                  </li>
+                  <li class="p-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">طلب تحديث محتوى — النيل الخاصة</span>
+                      <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">قيد المعالجة</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تحديث ملف PDF في الوحدة الثانية</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer class="flex justify-end pt-md border-t border-light-outline-variant">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm h-3xl px-lg rounded bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">إدارة تذاكر الدعم</span>
+                </button>
+              </footer>
+            </article>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+
+
+</body></html>

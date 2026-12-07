@@ -1,0 +1,68 @@
+<!-- COMPANY: SCHOOLS & CONTRACTS -->
+<section id="co-tab-schools" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">إدارة المدارس والعقود السنوية</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-right border-collapse">
+        <thead><tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md"><th class="py-sm px-md">المدرسة</th><th class="py-sm px-md">الطلاب</th><th class="py-sm px-md">تاريخ الانتهاء</th><th class="py-sm px-md">الحالة</th><th class="py-sm px-md">إجراء</th></tr></thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr>
+            <td class="py-md px-md font-semibold">مدرسة النيل الخاصة</td><td class="py-md px-md font-mono">340 / 400</td><td class="py-md px-md font-mono">2027/08/31</td>
+            <td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">نشط</span></td>
+            <td class="py-md px-md"><button onclick="showToast('تم تسجيل تمديد/تحديث العقد في سجل التدقيق', 'info')" class="font-label text-label-md text-light-primary hover:underline">إدارة العقد</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY: USER ADMINISTRATION -->
+<section id="co-tab-users" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">إدارة المستخدمين الشاملة</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant">البحث في حسابات الطلاب الفرديين والمدارس، إعادة تعيين الوصول، أو تعطيل الحسابات المخالفة مع توثيق التدقيق.</p>
+    <input type="search" placeholder="ابحث بالهاتف أو الكود أو اسم المدرسة..." class="w-full rounded border-light-outline-variant" />
+  </div>
+</section>
+
+<!-- COMPANY: CONTENT MANAGEMENT (CMS) -->
+<section id="co-tab-content" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <h2 class="font-headline text-headline-md text-light-secondary">إدارة المحتوى وسجل الإصدارات</h2>
+      <button onclick="showToast('تم إنشاء مسودة درس جديد وإرسالها لقائمة المراجعة', 'success')" class="px-lg py-sm rounded bg-light-primary text-white font-label text-label-md">+ إضافة درس أو مهارة (مسودة)</button>
+    </div>
+    <p class="font-body text-body-md text-light-on-surface-variant">كل عنصر يمر بحالة: مسودة ← قيد المراجعة ← معتمد ومنشور، مع حفظ تاريخ التعديلات.</p>
+  </div>
+</section>
+
+<!-- COMPANY: SUBSCRIPTIONS & PAYMENTS -->
+<section id="co-tab-subscriptions" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">إدارة اشتراكات المناهج وتنمية المهارات</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant">تُدار الاشتراكات بشكل مستقل وبالتجديد اليدوي فقط؛ يمكن تمديد أو تعليق أي اشتراك مع بقاء بيانات الطالب محفوظة.</p>
+  </div>
+</section>
+
+<section id="co-tab-payments" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">سجل المدفوعات</h2>
+    <div class="p-md rounded bg-warning-container text-on-warning-container font-label text-label-md">ملاحظة تشغيلية: الربط النهائي مع بوابة الدفع الإلكترونية قيد الاعتماد في خارطة المنتج.</div>
+  </div>
+</section>
+
+<!-- COMPANY: OPERATIONAL REPORTS & PLATFORM CONFIG -->
+<section id="co-tab-reports" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">التقارير التشغيلية للمنصة</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant">مؤشرات نمو المدارس المتعاقدة، توزيع اشتراكات المناهج مقابل تنمية المهارات، ومعدلات إغلاق تذاكر الدعم.</p>
+  </div>
+</section>
+
+<section id="co-tab-config" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">تحديثات وإعدادات المنصة وسجل التدقيق</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant">ضبط الإعلانات العامة، التحقق من حالة المواد الدراسية المفعلة، واستعراض سجل العمليات الحساسة لفريق الشركة.</p>
+  </div>
+</section>

@@ -1,0 +1,126 @@
+<!-- TEACHER: MY CLASSES -->
+<section id="tr-tab-classes" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <h2 class="font-headline text-headline-md text-light-secondary">فصولي المسندة — مادة الرياضيات</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-sm">
+        <div class="font-title text-title-lg text-light-secondary">فصل 1 / أ</div>
+        <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">28 طالباً • متوسط التحصيل 86%</div>
+        <button onclick="switchTeacherTab('students')" class="font-label text-label-md text-light-primary hover:underline">عرض قائمة الطلاب</button>
+      </div>
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-sm">
+        <div class="font-title text-title-lg text-light-secondary">فصل 1 / ب</div>
+        <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">29 طالباً • متوسط التحصيل 78%</div>
+        <button onclick="switchTeacherTab('students')" class="font-label text-label-md text-light-primary hover:underline">عرض قائمة الطلاب</button>
+      </div>
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-sm">
+        <div class="font-title text-title-lg text-light-secondary">فصل 1 / ج</div>
+        <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">27 طالباً • متوسط التحصيل 83%</div>
+        <button onclick="switchTeacherTab('students')" class="font-label text-label-md text-light-primary hover:underline">عرض قائمة الطلاب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER: STUDENTS LIST & PROFILE -->
+<section id="tr-tab-students" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <h2 class="font-headline text-headline-md text-light-secondary">طلاب النطاق المسند (الرياضيات فقط)</h2>
+      <input type="search" placeholder="ابحث باسم الطالب..." class="rounded border-light-outline-variant text-body-md" />
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-right border-collapse">
+        <thead>
+          <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <th class="py-sm px-md">اسم الطالب</th><th class="py-sm px-md">الفصل</th><th class="py-sm px-md">التقدم في الرياضيات</th><th class="py-sm px-md">مؤشر الدعم</th><th class="py-sm px-md">ملاحظات</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr>
+            <td class="py-md px-md font-semibold">يوسف أحمد علي</td><td class="py-md px-md font-mono">1 / أ</td><td class="py-md px-md font-mono">88%</td>
+            <td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">متقدم</span></td>
+            <td class="py-md px-md"><button onclick="switchTeacherTab('notes')" class="font-label text-label-md text-light-primary hover:underline">إضافة ملاحظة خاصة</button></td>
+          </tr>
+          <tr>
+            <td class="py-md px-md font-semibold">مريم خالد حسن</td><td class="py-md px-md font-mono">1 / ب</td><td class="py-md px-md font-mono">64%</td>
+            <td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">صعوبة في الكسور السالبة</span></td>
+            <td class="py-md px-md"><button onclick="switchTeacherTab('notes')" class="font-label text-label-md text-light-primary hover:underline">إضافة ملاحظة خاصة</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER: TEST BUILDER -->
+<section id="tr-tab-tests" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <h2 class="font-headline text-headline-md text-light-secondary">منشئ الاختبارات والتقييمات الفصلية</h2>
+    <form onsubmit="event.preventDefault(); showToast('تم نشر الاختبار بنجاح ضمن نافذة التوفر المحددة', 'success')" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+      <div><label class="block font-label text-label-md mb-xs">عنوان الاختبار</label><input required type="text" placeholder="اختبار الوحدة الأولى — الأعداد النسبية" class="w-full rounded border-light-outline-variant" /></div>
+      <div><label class="block font-label text-label-md mb-xs">الفئة المستهدفة</label><select class="w-full rounded border-light-outline-variant"><option>فصل 1 / أ</option><option>فصل 1 / ب</option><option>كل الفصول المسندة</option></select></div>
+      <div><label class="block font-label text-label-md mb-xs">مدة الاختبار (بالدقائق)</label><input type="number" value="20" class="w-full rounded border-light-outline-variant font-mono" /></div>
+      <div><label class="block font-label text-label-md mb-xs">نوع الأسئلة</label><select class="w-full rounded border-light-outline-variant"><option>اختيار من متعدد + صح وخطأ</option><option>أسئلة مقالية قصيرة</option></select></div>
+      <div class="md:col-span-2 flex justify-end gap-sm">
+        <button type="button" onclick="showToast('تم حفظ الاختبار كمسودة', 'info')" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-md">حفظ مسودة</button>
+        <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg">نشر الاختبار</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- TEACHER: PERFORMANCE REPORTS -->
+<section id="tr-tab-reports" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <h2 class="font-headline text-headline-md text-light-secondary">تقارير أداء الفصول وصعوبات التعلم</h2>
+      <div class="flex gap-sm">
+        <select class="rounded border-light-outline-variant text-label-md"><option>كل الفصول</option><option>1 / أ</option><option>1 / ب</option></select>
+        <select class="rounded border-light-outline-variant text-label-md"><option>آخر 30 يوماً</option><option>الفصل الدراسي الأول</option></select>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">متوسط الفصول المسندة</div><div class="font-headline text-headline-lg text-light-secondary tabular-nums">82.3%</div></div>
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">أكثر موضوع يحتاج مراجعة</div><div class="font-title text-title-md text-warning mt-xs">مقارنة الأعداد النسبية السالبة</div></div>
+      <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">نسبة تسليم الواجبات</div><div class="font-headline text-headline-lg text-success tabular-nums">91%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER: PRIVATE STUDENT NOTES -->
+<section id="tr-tab-notes" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+    <div>
+      <h2 class="font-headline text-headline-md text-light-secondary">ملاحظات الطلاب الخاصة (داخلية)</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant">تظهر هذه الملاحظات للمعلم وإدارة المدرسة المخولة فقط، ولا تظهر للطالب إطلاقاً.</p>
+    </div>
+    <form onsubmit="event.preventDefault(); showToast('تم حفظ الملاحظة الخاصة بسجل الطالب', 'success')" class="space-y-md p-lg rounded bg-light-surface border border-light-outline-variant">
+      <select class="w-full rounded border-light-outline-variant"><option>مريم خالد حسن — فصل 1 / ب</option><option>يوسف أحمد علي — فصل 1 / أ</option></select>
+      <textarea required rows="3" placeholder="اكتب الملاحظة التربوية أو الأكاديمية الخاصة..." class="w-full rounded border-light-outline-variant"></textarea>
+      <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-md">حفظ الملاحظة الخاصة</button>
+    </form>
+  </div>
+</section>
+
+<!-- TEACHER: AI TEACHING SUPPORT -->
+<section id="tr-tab-ai" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <div class="flex items-center gap-sm text-light-tertiary font-title text-title-lg">
+      <span class="material-symbols-outlined">smart_toy</span><span>مساعد دعم التدريس الذكي (لا يحل محل المعلم)</span>
+    </div>
+    <div class="p-lg rounded bg-light-tertiary-container/30 border border-light-tertiary/30 space-y-sm">
+      <div class="font-title text-title-md text-light-secondary">تحليل ذكي لأخطاء فصل 1 / ب:</div>
+      <p class="font-body text-body-md">أظهر 5 طلاب تكراراً في عكس إشارة الترتيب عند مقارنة الكسور السالبة (-1/2 مقابل -1/4). يُقترح تخصيص نشاط تمهيدي باستخدام خط الأعداد.</p>
+      <button onclick="showToast('تم إنشاء مسودة نشاط علاجي وإضافتها للواجبات', 'success')" class="px-lg py-sm rounded bg-light-tertiary text-white font-label text-label-md">توليد نشاط علاجي مقترح</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER: SETTINGS -->
+<section id="tr-tab-settings" class="view-section space-y-lg">
+  <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+    <h2 class="font-headline text-headline-md text-light-secondary">الملف الشخصي والإعدادات — أ. سارة محمود</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant">الحساب مُدار بواسطة مدرسة النيل الخاصة • المادة: الرياضيات • الفصول المسندة: 1/أ، 1/ب، 1/ج.</p>
+  </div>
+</section>

@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نماء — لوحة الطالب</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'namaa-navy': '#123B70',
+        'namaa-blue': '#0878C9',
+        'namaa-turquoise': '#12AEB3',
+        'namaa-gold': '#F2A51A',
+        'gold-container': '#FFEEDC',
+        'on-gold-container': '#452B00',
+        'success': '#27865B',
+        'on-success': '#FFFFFF',
+        'success-container': '#C0FFD8',
+        'on-success-container': '#002112',
+        'warning': '#D98B2B',
+        'on-warning': '#343434',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#2C1600',
+        'error': '#C94C4C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410006',
+        'light-primary': '#0878C9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF1FF',
+        'light-on-primary-container': '#123B70',
+        'light-secondary': '#123B70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6E3FF',
+        'light-on-secondary-container': '#001B3E',
+        'light-tertiary': '#00696C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BAFCFF',
+        'light-on-tertiary-container': '#002021',
+        'light-surface': '#F5F8FC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#ECF0FF',
+        'light-on-surface': '#20334D',
+        'light-on-surface-variant': '#607287',
+        'light-outline': '#607287',
+        'light-outline-variant': '#D9E4EE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent RTL Student Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-light-surface-container border-l border-light-outline-variant p-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-md pb-lg border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار منصة نماء للتعلم الذكي والتنمية المهارية" class="w-3xl h-3xl rounded object-contain bg-light-surface-container shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">نماء</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">التعلم الذكي</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="القائمة الرئيسية للطالب" class="flex flex-col gap-xs">
+          <a href="#home" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">الرئيسية</span>
+          </a>
+
+          <!-- Primary Item 1: Educational Curriculum -->
+          <a href="#curriculum" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg">المناهج التعليمية</span>
+            </span>
+          </a>
+
+          <!-- Primary Item 2: Skills Development (Visually Distinct Turquoise Identity) -->
+          <a href="#skills" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-tertiary-container hover:text-light-on-tertiary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">تنمية المهارات</span>
+            </span>
+            <span data-component-id="badge-status-skills" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">منفصل</span>
+            </span>
+          </a>
+
+          <a href="#ai-assistant" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">المساعد الذكي</span>
+          </a>
+
+          <a href="#schedule" class="flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-lg">جدولي الدراسي</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-xl h-xl px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md tabular-nums">
+              <span data-design-text-token="label-md">3</span>
+            </span>
+          </a>
+
+          <a href="#progress" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">التقدم والملف التعليمي</span>
+          </a>
+
+          <a href="#library" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">المكتبة</span>
+          </a>
+
+          <a href="#subscriptions" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-lg">الاشتراكات</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Settings & Device Status -->
+      <div class="flex flex-col gap-md pt-lg border-t border-light-outline-variant">
+        <a href="#settings" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">الملف الشخصي والإعدادات</span>
+        </a>
+        <div class="flex items-center gap-sm px-md py-sm rounded bg-light-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">devices</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">الجهاز المعتمد نشط</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">مرتبط بحساب واحد</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top App Header -->
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="flex flex-col gap-xs">
+              <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-light-secondary">مرحباً، يوسف أحمد</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                الصف الأول الإعدادي • مسار المدرسة المتعاقدة • الفصل الدراسي الأول
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-lg">اسأل المساعد الذكي</span>
+            </button>
+
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-3xl h-3xl rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-primary-container hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="إشعارات جديدة" class="absolute top-xs left-xs inline-block w-sm h-sm rounded-full bg-namaa-gold"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto flex flex-col gap-2xl">
+
+          <!-- Row 1: Glanceable Overview Metrics -->
+          <section aria-label="ملخص التقدم" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <!-- Metric 1: Educational Curriculum -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">المناهج التعليمية</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">68% مكتمل</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-sm">
+                <div class="w-full h-sm rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-2/3 rounded-full bg-light-primary"></div>
+                </div>
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">12 من 18 درساً</span>
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md">اشتراك نشط</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Metric 2: Skills Development (Separate Subscription & Turquoise Accent) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">تنمية المهارات</span>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">مهارة التلخيص النشط</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-tertiary-container text-light-on-tertiary-container shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  متاح للمعاينة المجانية. يتطلب الوصول الكامل اشتراك تنمية المهارات المنفصل.
+                </p>
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-component-id="badge-status-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                    <span data-design-text-token="label-md">اشتراك منفصل</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Metric 3: Weekly Schedule & Tasks -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <header class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">مهام هذا الأسبوع</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">4 من 6 مكتملة</h2>
+                </div>
+                <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-gold-container text-on-gold-container shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment_turned_in</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  الموعد القادم: واجب الجبر يوم الأربعاء الساعة 06:00 مساءً.
+                </p>
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-md">مهمتان متبقيتان</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Row 2: Continue Learning + Upcoming Tasks -->
+          <section aria-label="النشاط الحالي والمهام" class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+            <!-- Continue Learning (2 cols on desktop) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-2 h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-xl">
+              <div class="flex flex-col gap-lg">
+                <header class="flex flex-wrap items-start justify-between gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">استكمال التعلم</span>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">الأعداد النسبية وتمثيلها على خط الأعداد</h2>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      الرياضيات • الوحدة الأولى • الدرس الثاني
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">12:40 / 18:00</span>
+                  </span>
+                </header>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface max-w-prose text-pretty">
+                  توقفت عند مثال مقارنة الأعداد النسبية. بعد إنهاء الفيديو، يمكنك حل النشاط التفاعلي المرفق أو طلب أمثلة إضافية من المساعد الذكي.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-md pt-sm">
+                  <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">فيديو مسجل (70%)</span>
+                  </div>
+                  <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">picture_as_pdf</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ملخص الدرس PDF</span>
+                  </div>
+                  <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">quiz</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">نشاط تطبيقي واحد</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-md pt-lg border-t border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                  آخر دراسة: أمس الساعة 05:15 مساءً
+                </span>
+                <div class="flex flex-wrap items-center gap-md">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">عرض أهداف الدرس</span>
+                  </button>
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">متابعة الدرس</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Upcoming Tasks & Assessments -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-lg">
+                <header class="flex items-center justify-between gap-md">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">المهام والاختبارات القادمة</h2>
+                  <a href="#schedule" class="font-label text-label-md text-light-primary hover:underline">
+                    <span data-design-text-token="label-md">عرض الجدول</span>
+                  </a>
+                </header>
+
+                <ul class="flex flex-col gap-md">
+                  <li class="flex items-start justify-between gap-md p-md rounded bg-light-surface border border-light-outline-variant">
+                    <div class="flex flex-col gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">واجب الأعداد النسبية</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">تكليف المعلم • الأربعاء 06:00 م</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">
+                      <span data-design-text-token="label-sm">قيد التنفيذ</span>
+                    </span>
+                  </li>
+
+                  <li class="flex items-start justify-between gap-md p-md rounded bg-light-surface border border-light-outline-variant">
+                    <div class="flex flex-col gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">اختبار الوحدة الأولى — العلوم</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">اختبار مجدول • الخميس 04:00 م</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">
+                      <span data-design-text-token="label-sm">مجدول</span>
+                    </span>
+                  </li>
+
+                  <li class="flex items-start justify-between gap-md p-md rounded bg-light-surface border border-light-outline-variant">
+                    <div class="flex flex-col gap-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">مراجعة درس الطاقة وتحولاتها</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">وقت دراسة شخصي • الجمعة</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                      <span data-design-text-token="label-sm">خطة شخصية</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </section>
+
+          <!-- Row 3: Curriculum Subjects & Skills Development -->
+          <section aria-label="المناهج وتنمية المهارات" class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+
+            <!-- Educational Curriculum Subjects -->
+            <div class="flex flex-col gap-lg">
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">المناهج التعليمية — المواد الدراسية</h2>
+                <a href="#curriculum" class="font-label text-label-md text-light-secondary hover:underline">
+                  <span data-design-text-token="label-md">كل المواد</span>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg items-stretch">
+                <!-- COMPONENT: card-interactive -->
+                <a href="#math" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <header class="flex items-center justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">الرياضيات</h3>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">4 وحدات • 18 درساً</p>
+                    </div>
+                    <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary shrink-0">
+                      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+                    </span>
+                  </header>
+                  <div class="flex flex-col gap-xs">
+                    <div class="w-full h-xs rounded-full bg-light-surface-container-high overflow-hidden">
+                      <div class="h-full w-3/4 rounded-full bg-light-primary"></div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">75% منجز</span>
+                  </div>
+                </a>
+
+                <!-- COMPONENT: card-interactive -->
+                <a href="#science" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-md transition-colors duration-state-change ease-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <header class="flex items-center justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">العلوم</h3>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3 وحدات • 14 درساً</p>
+                    </div>
+                    <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary shrink-0">
+                      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">science</span>
+                    </span>
+                  </header>
+                  <div class="flex flex-col gap-xs">
+                    <div class="w-full h-xs rounded-full bg-light-surface-container-high overflow-hidden">
+                      <div class="h-full w-3/5 rounded-full bg-light-primary"></div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">60% منجز</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Skills Development & Independent Subscription -->
+            <div class="flex flex-col gap-lg">
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">تنمية المهارات</h2>
+                <a href="#skills" class="font-label text-label-md text-light-tertiary hover:underline">
+                  <span data-design-text-token="label-md">استعراض القسم</span>
+                </a>
+              </div>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary">ثلاثة مسارات متخصصة لبناء مهارات التعلم</h3>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                        قسم مستقل عن المناهج الدراسية — تصفح المقدمة المجانية أو اشترك للفتح الكامل.
+                      </p>
+                    </div>
+                  </header>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+                    <div class="p-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-xs">
+                      <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">lightbulb</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary">تحديات التعليم</span>
+                    </div>
+                    <div class="p-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-xs">
+                      <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">psychology</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary">مهارات التعلم</span>
+                    </div>
+                    <div class="p-md rounded bg-light-surface border border-light-outline-variant flex flex-col gap-xs">
+                      <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">library_add</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary">كورسات إضافية</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-light-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                    اشتراك المناهج لا يفتح قسم تنمية المهارات
+                  </span>
+                  <!-- COMPONENT: button-skills -->
+                  <button data-component-id="button-skills" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary focus-visible:ring-offset-2">
+                    <span data-design-text-token="label-lg">معاينة تنمية المهارات</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+
+
+</body></html>

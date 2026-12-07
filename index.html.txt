@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نماء — المنصة التعليمية الذكية وتنمية المهارات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'namaa-navy': '#123B70',
+            'namaa-blue': '#0878C9',
+            'namaa-turquoise': '#12AEB3',
+            'namaa-gold': '#F2A51A',
+            'gold-container': '#FFEEDC',
+            'on-gold-container': '#452B00',
+            'success': '#27865B',
+            'on-success': '#FFFFFF',
+            'success-container': '#C0FFD8',
+            'on-success-container': '#002112',
+            'warning': '#D98B2B',
+            'on-warning': '#343434',
+            'warning-container': '#FFEEE0',
+            'on-warning-container': '#2C1600',
+            'error': '#C94C4C',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFEDEB',
+            'on-error-container': '#410006',
+            'light-primary': '#0878C9',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EAF1FF',
+            'light-on-primary-container': '#123B70',
+            'light-secondary': '#123B70',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#D6E3FF',
+            'light-on-secondary-container': '#001B3E',
+            'light-tertiary': '#00696C',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#BAFCFF',
+            'light-on-tertiary-container': '#002021',
+            'light-surface': '#F5F8FC',
+            'light-surface-container': '#FFFFFF',
+            'light-surface-container-high': '#ECF0FF',
+            'light-on-surface': '#20334D',
+            'light-on-surface-variant': '#607287',
+            'light-outline': '#607287',
+            'light-outline-variant': '#D9E4EE',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+            '3xl': '40px',
+            '4xl': '48px',
+          },
+          fontFamily: {
+            'display': ['"Cairo"', 'sans-serif'],
+            'headline': ['"Cairo"', 'sans-serif'],
+            'title': ['"Cairo"', 'sans-serif'],
+            'body': ['"Cairo"', 'sans-serif'],
+            'label': ['"Cairo"', 'sans-serif'],
+            'mono': ['"Inter"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '46px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '38px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '30px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '18px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .workspace-shell { display: none; }
+    .workspace-shell.active { display: flex; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-secondary">
+
+  <!-- Prototype Mode Top Ribbon (Allows quick testing of Public Site & all 4 Role Workspaces) -->
+  <div class="bg-light-secondary text-light-on-secondary text-label-sm px-lg py-xs border-b border-light-primary/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[16px] text-namaa-gold" aria-hidden="true">layers</span>
+        <span class="font-label text-label-md">بيئة العرض التفاعلي لمنصة نماء (الإصدار الأول — مصر):</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="التبديل بين الموقع العام ومساحات الأدوار">
+        <button onclick="switchContext('public')" data-ctx-btn="public" class="ctx-btn px-md py-xs rounded-full bg-light-primary text-white font-label text-label-sm transition">الموقع العام</button>
+        <button onclick="switchContext('student')" data-ctx-btn="student" class="ctx-btn px-md py-xs rounded-full bg-white/10 hover:bg-white/20 text-white font-label text-label-sm transition">مساحة الطالب</button>
+        <button onclick="switchContext('teacher')" data-ctx-btn="teacher" class="ctx-btn px-md py-xs rounded-full bg-white/10 hover:bg-white/20 text-white font-label text-label-sm transition">مساحة المعلم</button>
+        <button onclick="switchContext('school')" data-ctx-btn="school" class="ctx-btn px-md py-xs rounded-full bg-white/10 hover:bg-white/20 text-white font-label text-label-sm transition">إدارة المدرسة</button>
+        <button onclick="switchContext('company')" data-ctx-btn="company" class="ctx-btn px-md py-xs rounded-full bg-white/10 hover:bg-white/20 text-white font-label text-label-sm transition">إدارة الشركة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-xl left-xl z-50 flex flex-col gap-sm max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PUBLIC EDUCATIONAL WEBSITE                                         -->
+  <!-- ===================================================================== -->
+  <div id="context-public" class="min-h-screen flex flex-col">
+
+    <!-- Public Header -->
+    <header class="bg-light-surface-container border-b border-light-outline-variant sticky top-[33px] z-40">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl py-md flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-md">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E"
+            alt="شعار منصة نماء"
+            class="w-3xl h-3xl rounded object-contain bg-white"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="hidden w-3xl h-3xl rounded bg-light-secondary text-white items-center justify-center font-headline text-title-lg">ن</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-light-secondary">نماء</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">تعلّم أذكى. انمُ أبعد.</span>
+          </div>
+        </a>
+
+        <nav aria-label="التنقل العام" class="hidden lg:flex items-center gap-xl font-label text-label-lg text-light-on-surface">
+          <a href="#how-it-works" class="hover:text-light-primary transition">كيف تعمل المنصة</a>
+          <a href="#sections-overview" class="hover:text-light-primary transition">المناهج والمهارات</a>
+          <a href="#free-preview" class="hover:text-light-primary transition">معاينة مجانية</a>
+          <a href="#plans" class="hover:text-light-primary transition">الباقات والاشتراكات</a>
+          <a href="#support-center" class="hover:text-light-primary transition">الدعم الفني</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button onclick="openAuthModal('signin')" type="button" class="px-lg py-sm rounded border border-light-outline-variant bg-white text-light-secondary font-label text-label-lg hover:bg-light-primary-container transition">
+            تسجيل الدخول
+          </button>
+          <button onclick="openAuthModal('signup')" type="button" class="px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+            إنشاء حساب طالب
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="bg-gradient-to-b from-light-surface-container to-light-surface border-b border-light-outline-variant py-3xl lg:py-4xl">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-xl">
+          <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span>منصة تعليمية عربية متكاملة • الصف الأول الإعدادي (مصر)</span>
+          </div>
+          <h1 class="font-display text-display-lg text-light-secondary leading-tight">
+            فهم حقيقي للمناهج الدراسية، وبناء مستمر لمهارات التعلم
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+            تجمع منصة <strong class="text-light-secondary">نماء</strong> بين شرح المناهج المدرسية، وقسم مستقل لتنمية مهارات التعلم، ومساعد ذكي يدعم الطالب والمعلم دون أن يحل محل التدريس البشري، مع مساحات عمل مخصصة للطلاب والمعلمين وإدارات المدارس.
+          </p>
+          <div class="flex flex-wrap items-center gap-md">
+            <button onclick="openAuthModal('signup')" type="button" class="inline-flex items-center gap-sm px-xl py-md rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+              <span>ابدأ كطالب فردي</span>
+            </button>
+            <button onclick="openAuthModal('school-code')" type="button" class="inline-flex items-center gap-sm px-xl py-md rounded border border-light-outline-variant bg-white text-light-secondary font-label text-label-lg hover:bg-light-primary-container transition">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">qr_code_2</span>
+              <span>دخول بكود المدرسة</span>
+            </button>
+            <a href="#free-preview" class="inline-flex items-center gap-sm px-lg py-md rounded text-light-tertiary font-label text-label-lg hover:bg-light-tertiary-container/40 transition">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+              <span>جرب المعاينة المجانية</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md pt-md border-t border-light-outline-variant">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md text-light-on-surface">محتوى معتمد ومراجع</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md text-light-on-surface">قسم منفصل لتنمية المهارات</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-namaa-gold" aria-hidden="true">smart_toy</span>
+              <span class="font-label text-label-md text-light-on-surface">مساعد ذكي داعم للتعلم</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-lg border border-light-outline-variant p-xl shadow-sm flex flex-col gap-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-md">
+              <span class="font-title text-title-md text-light-secondary">مساران مستقلان في حساب واحد</span>
+              <span class="px-sm py-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">نماء 2026</span>
+            </div>
+            <!-- Path 1 -->
+            <div class="p-lg rounded-md bg-light-primary-container/60 border border-light-primary/20 flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary text-white shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-md text-light-secondary">1. المناهج التعليمية</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">مواد الصف الأول الإعدادي، دروس مسجلة، ملفات PDF، أنشطة واختبارات مرتبطة بالمدرسة.</p>
+                <span class="font-label text-label-sm text-light-primary">اشتراك مستقل أو تعاقد مدرسة</span>
+              </div>
+            </div>
+            <!-- Path 2 -->
+            <div class="p-lg rounded-md bg-light-tertiary-container/40 border border-light-tertiary/30 flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-tertiary text-white shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-md text-light-secondary">2. تنمية المهارات</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">تحديات التعليم، مهارات التعلم التراكمية بنظام الإتقان، وكورسات إضافية متخصصة.</p>
+                <span class="font-label text-label-sm text-light-tertiary">اشتراك مستقل تماماً عن المناهج</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm text-label-sm text-light-on-surface-variant">
+              <span>متاح طوال اليوم عبر الويب</span>
+              <button onclick="switchContext('student')" type="button" class="font-label text-label-md text-light-primary hover:underline flex items-center gap-xs">
+                <span>استعراض لوحة الطالب</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="py-3xl max-w-7xl mx-auto px-lg lg:px-2xl w-full">
+      <div class="flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-primary">كيف تعمل المنصة</span>
+          <h2 class="font-headline text-headline-lg text-light-secondary">رحلة واضحة لكل من الطالب، المعلم، والمدرسة</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+          <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-md">
+            <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-full bg-light-primary-container text-light-secondary font-mono font-semibold">1</span>
+            <h3 class="font-title text-title-lg text-light-secondary">التسجيل أو التفعيل المدرسي</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">يسجل الطالب الفردي برقم الهاتف ويختار صفه، أو يدخل طالب المدرسة بالكود المخصص من مدرسته.</p>
+          </article>
+          <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-md">
+            <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-full bg-light-primary-container text-light-secondary font-mono font-semibold">2</span>
+            <h3 class="font-title text-title-lg text-light-secondary">المعاينة واختيار الاشتراك</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">تجربة الدروس والمقدمات مجاناً، ثم اختيار اشتراك المناهج التعليمية أو تنمية المهارات أو كليهما.</p>
+          </article>
+          <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-md">
+            <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-full bg-light-primary-container text-light-secondary font-mono font-semibold">3</span>
+            <h3 class="font-title text-title-lg text-light-secondary">الدراسة والتطبيق الذكي</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">مشاهدة الفيديو داخل المنصة، مراجعة PDF، حل الأنشطة، والاستعانة بالمساعد الذكي للشرح والتدريب.</p>
+          </article>
+          <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-md">
+            <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-full bg-light-primary-container text-light-secondary font-mono font-semibold">4</span>
+            <h3 class="font-title text-title-lg text-light-secondary">المتابعة والتقييم المستمر</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">يرصد المعلم والنظام مستويات الإتقان ونقاط الصعوبة لإرسال تقارير دقيقة ودعم كل طالب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections Overview: Curriculum vs Skills -->
+    <section id="sections-overview" class="bg-white border-y border-light-outline-variant py-3xl">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-primary">هيكلة المحتوى التعليمي</span>
+          <h2 class="font-headline text-headline-lg text-light-secondary">القسمان الرئيسيان في نماء (بصلاحيات منفصلة)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">يظهر القسمان بشكل مستقل تماماً في القائمة الجانبية للطالب، ولا يفتح اشتراك أحدهما محتوى الآخر.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Curriculum Card -->
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+                  <span>المناهج التعليمية</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">مادتان في الإصدار الأول</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-secondary">الرياضيات والعلوم — الصف الأول الإعدادي</h3>
+              <ul class="flex flex-col gap-sm text-body-md text-light-on-surface">
+                <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span>وحدات ودروس منظمة بأهداف تعلم واضحة</span></li>
+                <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span>فيديوهات مسجلة ومدعومة بالذكاء الاصطناعي داخل المنصة</span></li>
+                <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span>ملفات PDF وأنشطة تطبيقية وواجبات واختبارات</span></li>
+                <li class="flex items-center gap-sm"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span>جدول مهام مرتبط بتكليفات المعلم والمدرسة</span></li>
+              </ul>
+            </div>
+            <button onclick="switchContext('student', 'curriculum')" type="button" class="self-start px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+              استكشف المناهج في لوحة الطالب
+            </button>
+          </div>
+
+          <!-- Skills Development Card -->
+          <div class="rounded-lg border border-light-tertiary/30 bg-light-surface p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                  <span>تنمية المهارات</span>
+                </span>
+                <span class="font-label text-label-sm text-light-tertiary">اشتراك مستقل</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-secondary">مسارات مهارية تتجاوز الحفظ والتلقين</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+                <div class="p-md rounded bg-white border border-light-outline-variant">
+                  <div class="font-title text-title-md text-light-secondary mb-xs">تحديات التعليم</div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">محتوى يعالج مشكلات الاستيعاب وتشتت الانتباه.</p>
+                </div>
+                <div class="p-md rounded bg-white border border-light-outline-variant">
+                  <div class="font-title text-title-md text-light-secondary mb-xs">مهارات التعلم</div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">مسار تراكمي؛ لا ينتقل الطالب قبل إتقان المهارة.</p>
+                </div>
+                <div class="p-md rounded bg-white border border-light-outline-variant">
+                  <div class="font-title text-title-md text-light-secondary mb-xs">كورسات إضافية</div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">مساحة مخصصة لبرامج ودورات تطويرية مستقبلية.</p>
+                </div>
+              </div>
+            </div>
+            <button onclick="switchContext('student', 'skills')" type="button" class="self-start px-lg py-sm rounded bg-light-tertiary text-white font-label text-label-lg hover:opacity-90 transition">
+              معاينة تنمية المهارات
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Preview Interactive Sample -->
+    <section id="free-preview" class="py-3xl max-w-7xl mx-auto px-lg lg:px-2xl w-full">
+      <div class="bg-white rounded-lg border border-light-outline-variant p-xl lg:p-2xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md border-b border-light-outline-variant pb-lg">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-primary">معاينة مجانية قبل الاشتراك</span>
+            <h2 class="font-headline text-headline-md text-light-secondary">جرب درساً نموذجياً أو مقدمة مهارية مجاناً</h2>
+          </div>
+          <div class="flex gap-sm">
+            <button onclick="setPreviewTab('lesson')" id="preview-tab-lesson" class="px-md py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">عينة من المناهج</button>
+            <button onclick="setPreviewTab('skill')" id="preview-tab-skill" class="px-md py-xs rounded bg-light-surface text-light-on-surface-variant font-label text-label-md">عينة من تنمية المهارات</button>
+          </div>
+        </div>
+
+        <div id="preview-lesson-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 bg-light-secondary rounded-md p-xl text-white flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-white/15 font-label text-label-sm">فيديو نموذجي • الصف الأول الإعدادي</span>
+              <span class="font-mono text-label-sm">04:15</span>
+            </div>
+            <div class="my-lg flex flex-col items-center text-center gap-sm">
+              <button onclick="showToast('تم تشغيل المعاينة المجانية للدرس: الأعداد النسبية', 'info')" class="w-4xl h-4xl rounded-full bg-light-primary hover:bg-namaa-turquoise text-white flex items-center justify-center transition">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">play_arrow</span>
+              </button>
+              <h3 class="font-title text-title-lg">الدرس الثاني: الأعداد النسبية وتمثيلها على خط الأعداد</h3>
+              <p class="font-body text-body-md text-white/80">المحتوى محمي ويُعرض داخل المنصة فقط دون تحميل مباشر.</p>
+            </div>
+            <div class="w-full h-xs rounded-full bg-white/20 overflow-hidden">
+              <div class="w-1/3 h-full bg-namaa-gold"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <h4 class="font-title text-title-lg text-light-secondary">ما الذي يتضمنه الدرس الكامل؟</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant">بعد الاشتراك في المناهج التعليمية، يفتح للطالب الفيديو الكامل، ملخص PDF التفاعلي، النشاط التطبيقي، والمساعد الذكي المرتبط بالدرس.</p>
+            <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">باقي دروس الوحدة الأولى (محتوى مدفوع)</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                <span>يتطلب اشتراك المناهج</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div id="preview-skill-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 bg-light-tertiary rounded-md p-xl text-white flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-white/15 font-label text-label-sm">مقدمة مجانية • تنمية المهارات</span>
+              <span class="font-mono text-label-sm">مهارة 1</span>
+            </div>
+            <div class="my-lg flex flex-col items-center text-center gap-sm">
+              <span class="material-symbols-outlined text-[40px] text-namaa-gold" aria-hidden="true">psychology</span>
+              <h3 class="font-title text-title-lg">مهارة التلخيص النشط والخرائط الذهنية</h3>
+              <p class="font-body text-body-md text-white/90">تعلّم كيف تحول صفحة كاملة من العلوم إلى 4 نقاط واضحة قابلة للتطبيق.</p>
+            </div>
+            <div class="text-center font-label text-label-sm text-white/80">نظام إتقان: لا تفتح المهارة التالية إلا بعد إتقان الحالية</div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <h4 class="font-title text-title-lg text-light-secondary">محتوى مفتوح للمعاينة، واشتراك مستقل للفتح الكامل</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant">يمكن لأي طالب تصفح المقدمة التعريفية لقسم تنمية المهارات، بينما تتطلب الأنشطة الكاملة اشتراك تنمية المهارات المنفصل.</p>
+            <button onclick="openAuthModal('signup')" class="self-start px-lg py-sm rounded bg-light-tertiary text-white font-label text-label-lg">اشترك في تنمية المهارات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans & Subscriptions (No fake prices as mandated by UX Spec 5.1) -->
+    <section id="plans" class="bg-white border-y border-light-outline-variant py-3xl">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-primary">الباقات والاشتراكات</span>
+          <h2 class="font-headline text-headline-lg text-light-secondary">نموذج اشتراك مرن ومستقل (تجديد يدوي فقط)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">يحتفظ الطالب ببياناته وتقدمه في حال انتهاء الاشتراك، ويتم التجديد يدوياً دون خصم تلقائي.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+          <!-- Plan 1 -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <span class="self-start px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">اشتراك فردي • شهري أو فصلي</span>
+              <h3 class="font-headline text-headline-md text-light-secondary">اشتراك المناهج التعليمية</h3>
+              <div class="p-md rounded bg-white border border-dashed border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+                التسعير والباقات قيد الاعتماد النهائي
+              </div>
+              <ul class="flex flex-col gap-sm text-body-md text-light-on-surface">
+                <li>• محتوى المواد الدراسية المعتمدة للصف الأول الإعدادي</li>
+                <li>• الفيديوهات وملفات PDF والاختبارات</li>
+                <li>• المساعد الذكي المرتبط بالدروس</li>
+                <li>• لا يشمل قسم تنمية المهارات</li>
+              </ul>
+            </div>
+            <button onclick="openAuthModal('signup')" class="w-full py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">ابدأ المعاينة والتسجيل</button>
+          </article>
+
+          <!-- Plan 2 -->
+          <article class="rounded-lg border border-light-tertiary/40 bg-light-surface p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <span class="self-start px-md py-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">اشتراك مستقل • لا يتطلب المناهج</span>
+              <h3 class="font-headline text-headline-md text-light-secondary">اشتراك تنمية المهارات</h3>
+              <div class="p-md rounded bg-white border border-dashed border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+                التسعير والباقات قيد الاعتماد النهائي
+              </div>
+              <ul class="flex flex-col gap-sm text-body-md text-light-on-surface">
+                <li>• الوصول الكامل لمسار تحديات التعليم</li>
+                <li>• مسار مهارات التعلم التراكمي بالتقييم</li>
+                <li>• الكورسات الإضافية المستقبلية</li>
+                <li>• لا يفتح محتوى المناهج الدراسية</li>
+              </ul>
+            </div>
+            <button onclick="openAuthModal('signup')" class="w-full py-sm rounded bg-light-tertiary text-white font-label text-label-lg hover:opacity-90 transition">اختر تنمية المهارات</button>
+          </article>
+
+          <!-- Plan 3 -->
+          <article class="rounded-lg border border-light-secondary/30 bg-light-surface p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <span class="self-start px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">تعاقد سنوي • للمدارس الخاصة</span>
+              <h3 class="font-headline text-headline-md text-light-secondary">اشتراك المدارس</h3>
+              <div class="p-md rounded bg-white border border-dashed border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+                يُحدد نطاق التعاقد مباشرة مع إدارة المدرسة
+              </div>
+              <ul class="flex flex-col gap-sm text-body-md text-light-on-surface">
+                <li>• لوحة تحكم لإدارة المدرسة واستيراد Excel</li>
+                <li>• حسابات وأكواد للطلاب وحسابات للمعلمين</li>
+                <li>• صلاحيات مرنة وتقارير فصلية وملاحظات خاصة</li>
+                <li>• دعم فني وتحديث محتوى معتمد</li>
+              </ul>
+            </div>
+            <a href="#support-center" class="w-full py-sm text-center rounded border border-light-secondary text-light-secondary font-label text-label-lg hover:bg-light-secondary-container/40 transition">طلب تعاقد مدرسة</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Centre / Support Form -->
+    <section id="support-center" class="py-3xl max-w-4xl mx-auto px-lg w-full">
+      <div class="bg-white rounded-lg border border-light-outline-variant p-xl lg:p-2xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-light-secondary">مركز المساعدة والدعم الفني</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">للاستفسار عن تعاقدات المدارس، مشاكل الدخول، أو طلبات تغيير الجهاز المعتمد.</p>
+        </div>
+        <form onsubmit="handleSupportSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div>
+            <label for="sup-cat" class="block font-label text-label-md text-light-on-surface mb-xs">نوع الطلب</label>
+            <select id="sup-cat" class="w-full rounded border-light-outline-variant font-body text-body-md">
+              <option>تعاقد مدرسة خاصة</option>
+              <option>طلب تغيير الجهاز (سياسة الجهاز الواحد)</option>
+              <option>مشكلة في كود الدخول أو التحقق</option>
+              <option>استفسار عن الاشتراكات</option>
+            </select>
+          </div>
+          <div>
+            <label for="sup-contact" class="block font-label text-label-md text-light-on-surface mb-xs">رقم الهاتف أو البريد للتواصل</label>
+            <input id="sup-contact" required type="text" placeholder="010XXXXXXXX" class="w-full rounded border-light-outline-variant font-body text-body-md" />
+          </div>
+          <div class="md:col-span-2">
+            <label for="sup-desc" class="block font-label text-label-md text-light-on-surface mb-xs">تفاصيل الرسالة</label>
+            <textarea id="sup-desc" required rows="3" placeholder="اكتب وصفاً مختصراً للمشكلة أو الطلب..." class="w-full rounded border-light-outline-variant font-body text-body-md"></textarea>
+          </div>
+          <div class="md:col-span-2 flex justify-end">
+            <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">إرسال طلب الدعم</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light-secondary text-white py-xl mt-auto">
+      <div class="max-w-7xl mx-auto px-lg lg:px-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="font-title text-title-lg">نماء للتعلم الذكي وتنمية المهارات</span>
+          <span class="text-white/70 font-label text-label-sm">• مصر • إصدار الويب العربي RTL</span>
+        </div>
+        <div class="flex flex-wrap gap-lg font-label text-label-md text-white/80">
+          <button onclick="switchContext('student')" class="hover:text-white">دخول الطالب</button>
+          <button onclick="switchContext('teacher')" class="hover:text-white">دخول المعلم</button>
+          <button onclick="switchContext('school')" class="hover:text-white">إدارة المدرسة</button>
+          <button onclick="switchContext('company')" class="hover:text-white">إدارة الشركة</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- 2. STUDENT WORKSPACE                                                  -->
+  <!-- ===================================================================== -->
+  <div id="context-student" class="workspace-shell min-h-screen bg-light-surface">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="student-backdrop" onclick="toggleMobileSidebar('student')" class="hidden fixed inset-0 bg-light-secondary/40 z-40 lg:hidden"></div>
+
+    <!-- Student Sidebar -->
+    <aside id="student-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-light-surface-container border-l border-light-outline-variant p-lg flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between pb-lg border-b border-light-outline-variant">
+          <div class="flex items-center gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار نماء" class="w-3xl h-3xl rounded object-contain bg-white" onerror="this.style.display='none'" />
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-light-secondary">نماء</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">التعلم الذكي</span>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar('student')" class="lg:hidden text-light-on-surface-variant"><span class="material-symbols-outlined">close</span></button>
+        </div>
+
+        <nav aria-label="القائمة الرئيسية للطالب" class="flex flex-col gap-xs">
+          <button onclick="switchStudentTab('home')" data-st-nav="home" class="st-nav-item flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-right">
+            <span class="material-symbols-outlined text-[20px]">home</span><span>الرئيسية</span>
+          </button>
+
+          <!-- Mandatory Separate Primary Item 1 -->
+          <button onclick="switchStudentTab('curriculum')" data-st-nav="curriculum" class="st-nav-item flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px] text-light-primary">school</span><span>المناهج التعليمية</span></span>
+          </button>
+
+          <!-- Mandatory Separate Primary Item 2 -->
+          <button onclick="switchStudentTab('skills')" data-st-nav="skills" class="st-nav-item flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-tertiary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px] text-light-tertiary">auto_awesome</span><span>تنمية المهارات</span></span>
+            <span class="px-sm py-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">منفصل</span>
+          </button>
+
+          <button onclick="switchStudentTab('ai')" data-st-nav="ai" class="st-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">smart_toy</span><span>المساعد الذكي</span>
+          </button>
+
+          <button onclick="switchStudentTab('schedule')" data-st-nav="schedule" class="st-nav-item flex items-center justify-between gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">calendar_month</span><span>جدولي الدراسي</span></span>
+            <span class="inline-flex items-center justify-center min-w-xl h-xl px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md">3</span>
+          </button>
+
+          <button onclick="switchStudentTab('progress')" data-st-nav="progress" class="st-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">insights</span><span>التقدم والملف التعليمي</span>
+          </button>
+
+          <button onclick="switchStudentTab('library')" data-st-nav="library" class="st-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">menu_book</span><span>المكتبة</span>
+          </button>
+
+          <button onclick="switchStudentTab('subscriptions')" data-st-nav="subscriptions" class="st-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">credit_card</span><span>الاشتراكات</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-md pt-lg border-t border-light-outline-variant">
+        <button onclick="switchStudentTab('settings')" data-st-nav="settings" class="st-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">settings</span><span>الملف الشخصي والإعدادات</span>
+        </button>
+        <div class="flex items-center gap-sm px-md py-sm rounded bg-light-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary">devices</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">الجهاز المعتمد نشط</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">مرتبط بجهاز واحد</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Student Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button onclick="toggleMobileSidebar('student')" type="button" aria-label="فتح القائمة" class="lg:hidden inline-flex items-center justify-center w-3xl h-3xl rounded bg-white text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+            <div class="flex flex-col gap-xs">
+              <h1 class="font-headline text-headline-md lg:text-headline-lg text-light-secondary">مرحباً، يوسف أحمد</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">الصف الأول الإعدادي • مسار المدرسة المتعاقدة • الفصل الدراسي الأول</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <button onclick="switchStudentTab('ai')" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+              <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+              <span>اسأل المساعد الذكي</span>
+            </button>
+            <button onclick="switchContext('public')" type="button" class="px-md py-sm rounded border border-light-outline-variant bg-white text-light-on-surface font-label text-label-md hover:bg-light-surface">
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- STUDENT TAB: HOME -->
+          <section id="st-tab-home" class="view-section active space-y-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+                <header class="flex items-start justify-between">
+                  <div>
+                    <span class="font-label text-label-md text-light-on-surface-variant">المناهج التعليمية</span>
+                    <h2 class="font-headline text-headline-md text-light-secondary tabular-nums">68% مكتمل</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary"><span class="material-symbols-outlined">school</span></span>
+                </header>
+                <div class="flex flex-col gap-sm">
+                  <div class="w-full h-sm rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full w-2/3 rounded-full bg-light-primary"></div></div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">12 من 18 درساً</span>
+                    <span id="home-curr-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-[14px]">check_circle</span><span>اشتراك نشط</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+                <header class="flex items-start justify-between">
+                  <div>
+                    <span class="font-label text-label-md text-light-on-surface-variant">تنمية المهارات</span>
+                    <h2 class="font-title text-title-lg text-light-secondary">مهارة التلخيص النشط</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-light-tertiary-container text-light-on-tertiary-container"><span class="material-symbols-outlined">auto_awesome</span></span>
+                </header>
+                <div class="flex flex-col gap-sm">
+                  <p class="font-body text-body-md text-light-on-surface-variant" id="home-skills-desc">متاح للمعاينة المجانية. يتطلب الوصول الكامل اشتراك تنمية المهارات المنفصل.</p>
+                  <div class="flex items-center justify-between">
+                    <span id="home-skills-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-[14px]">lock</span><span>اشتراك منفصل</span>
+                    </span>
+                    <button onclick="switchStudentTab('skills')" class="font-label text-label-md text-light-tertiary hover:underline">فتح القسم</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-lg">
+                <header class="flex items-start justify-between">
+                  <div>
+                    <span class="font-label text-label-md text-light-on-surface-variant">مهام هذا الأسبوع</span>
+                    <h2 class="font-headline text-headline-md text-light-secondary tabular-nums">4 من 6 مكتملة</h2>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-gold-container text-on-gold-container"><span class="material-symbols-outlined">assignment_turned_in</span></span>
+                </header>
+                <div class="flex flex-col gap-sm">
+                  <p class="font-body text-body-md text-light-on-surface-variant">الموعد القادم: واجب الجبر يوم الأربعاء الساعة 06:00 مساءً.</p>
+                  <span class="self-start inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[14px]">schedule</span><span>مهمتان متبقيتان</span>
+                  </span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Continue Learning + Tasks -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+              <article class="lg:col-span-2 bg-white rounded-md border border-light-outline-variant p-xl flex flex-col justify-between gap-xl">
+                <div class="flex flex-col gap-lg">
+                  <header class="flex flex-wrap items-start justify-between gap-md">
+                    <div>
+                      <span class="font-label text-label-md text-light-primary">استكمال التعلم</span>
+                      <h2 class="font-headline text-headline-md text-light-secondary">الأعداد النسبية وتمثيلها على خط الأعداد</h2>
+                      <p class="font-body text-body-md text-light-on-surface-variant">الرياضيات • الوحدة الأولى • الدرس الثاني</p>
+                    </div>
+                    <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md tabular-nums">12:40 / 18:00</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface">توقفت عند مثال مقارنة الأعداد النسبية. يمكنك متابعة الدرس الآن أو طرح سؤال مباشر على المساعد الذكي.</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                    <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant"><span class="material-symbols-outlined text-light-primary">play_circle</span><span class="font-label text-label-md">فيديو مسجل (70%)</span></div>
+                    <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant"><span class="material-symbols-outlined text-light-on-surface-variant">picture_as_pdf</span><span class="font-label text-label-md">ملخص الدرس PDF</span></div>
+                    <div class="flex items-center gap-sm p-md rounded bg-light-surface border border-light-outline-variant"><span class="material-symbols-outlined text-light-on-surface-variant">quiz</span><span class="font-label text-label-md">نشاط تطبيقي</span></div>
+                  </div>
+                </div>
+                <footer class="flex flex-wrap items-center justify-between gap-md pt-lg border-t border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">آخر دراسة: أمس الساعة 05:15 مساءً</span>
+                  <button onclick="switchStudentTab('lesson')" class="px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">متابعة الدرس</button>
+                </footer>
+              </article>
+
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-lg">
+                <header class="flex items-center justify-between">
+                  <h2 class="font-title text-title-lg text-light-secondary">المهام القادمة</h2>
+                  <button onclick="switchStudentTab('schedule')" class="font-label text-label-md text-light-primary hover:underline">عرض الجدول</button>
+                </header>
+                <ul class="flex flex-col gap-md">
+                  <li class="p-md rounded bg-light-surface border border-light-outline-variant flex items-start justify-between gap-sm">
+                    <div><div class="font-title text-title-md">واجب الأعداد النسبية</div><div class="font-label text-label-sm text-light-on-surface-variant">تكليف المعلم • الأربعاء 06:00 م</div></div>
+                    <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">قيد التنفيذ</span>
+                  </li>
+                  <li class="p-md rounded bg-light-surface border border-light-outline-variant flex items-start justify-between gap-sm">
+                    <div><div class="font-title text-title-md">اختبار الوحدة الأولى — العلوم</div><div class="font-label text-label-sm text-light-on-surface-variant">اختبار مجدول • الخميس 04:00 م</div></div>
+                    <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">مجدول</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: EDUCATIONAL CURRICULUM -->
+          <section id="st-tab-curriculum" class="view-section space-y-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-secondary">المناهج التعليمية — الصف الأول الإعدادي</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">المواد الدراسية المسندة لصفك الدراسي.</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">محتوى خاص بالمنصة (للعرض فقط)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+              <div class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-lg">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-md">
+                    <span class="w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined">calculate</span></span>
+                    <div><h3 class="font-title text-title-lg text-light-secondary">الرياضيات</h3><span class="font-label text-label-sm text-light-on-surface-variant">4 وحدات • 18 درساً</span></div>
+                  </div>
+                  <span class="font-mono text-label-md text-light-primary">75%</span>
+                </div>
+                <div class="space-y-sm border-t border-light-outline-variant pt-md">
+                  <div class="font-label text-label-md text-light-secondary">الوحدة الأولى: الأعداد النسبية</div>
+                  <div class="flex items-center justify-between p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span>1. مجموعة الأعداد النسبية</span>
+                    <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">مكتمل</span>
+                  </div>
+                  <div class="flex items-center justify-between p-md rounded bg-light-primary-container/50 border border-light-primary/30">
+                    <span>2. تمثيل ومقارنة الأعداد النسبية</span>
+                    <button onclick="switchStudentTab('lesson')" class="px-md py-xs rounded bg-light-primary text-white font-label text-label-sm">فتح الدرس</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-md border border-light-outline-variant p-xl flex flex-col gap-lg">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-md">
+                    <span class="w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined">science</span></span>
+                    <div><h3 class="font-title text-title-lg text-light-secondary">العلوم</h3><span class="font-label text-label-sm text-light-on-surface-variant">3 وحدات • 14 درساً</span></div>
+                  </div>
+                  <span class="font-mono text-label-md text-light-primary">60%</span>
+                </div>
+                <div class="space-y-sm border-t border-light-outline-variant pt-md">
+                  <div class="font-label text-label-md text-light-secondary">الوحدة الأولى: المادة وتركيبها</div>
+                  <div class="flex items-center justify-between p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span>1. المادة وخواصها الفيزيائية</span>
+                    <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">مكتمل</span>
+                  </div>
+                  <div class="flex items-center justify-between p-md rounded bg-light-surface border border-light-outline-variant">
+                    <span>2. تركيب المادة والجزيئات</span>
+                    <button onclick="switchStudentTab('lesson')" class="px-md py-xs rounded border border-light-primary text-light-primary font-label text-label-sm">عرض</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: LESSON DETAIL -->
+          <section id="st-tab-lesson" class="view-section space-y-xl">
+            <nav aria-label="مسار الدرس" class="flex items-center gap-sm text-label-md text-light-on-surface-variant">
+              <button onclick="switchStudentTab('curriculum')" class="hover:text-light-primary">المناهج التعليمية</button>
+              <span>/</span><span>الرياضيات</span><span>/</span><span>الوحدة الأولى</span><span>/</span>
+              <span class="text-light-secondary font-semibold">الدرس الثاني</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+              <div class="lg:col-span-2 space-y-lg">
+                <div class="bg-light-secondary rounded-lg p-xl text-white flex flex-col justify-between min-h-[280px]">
+                  <div class="flex items-center justify-between">
+                    <span class="px-md py-xs rounded-full bg-white/15 font-label text-label-sm">فيديو مسجل داخل المنصة</span>
+                    <span class="font-mono text-label-sm">12:40 / 18:00</span>
+                  </div>
+                  <div class="text-center my-xl space-y-sm">
+                    <button onclick="showToast('تم استئناف الفيديو عند الدقيقة 12:40', 'info')" class="w-4xl h-4xl rounded-full bg-light-primary text-white inline-flex items-center justify-center hover:scale-105 transition">
+                      <span class="material-symbols-outlined text-[30px]">play_arrow</span>
+                    </button>
+                    <h2 class="font-headline text-headline-md">الأعداد النسبية وتمثيلها على خط الأعداد</h2>
+                  </div>
+                  <div class="flex items-center justify-between text-label-sm text-white/80">
+                    <span>غير متاح للتحميل المباشر (حماية المحتوى)</span>
+                    <button onclick="showToast('تم تعليم الدرس كمكتمل وتحديث نسبة الإنجاز', 'success')" class="px-md py-xs rounded bg-success text-white font-label text-label-sm">تحديد الدرس كمكتمل</button>
+                  </div>
+                </div>
+
+                <!-- Interactive Activity -->
+                <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                  <h3 class="font-title text-title-lg text-light-secondary">نشاط تطبيقي سريع</h3>
+                  <p class="font-body text-body-md">أي من الأعداد الآتية يقع بين <strong>-1/2</strong> و <strong>0</strong> على خط الأعداد؟</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+                    <button onclick="checkLessonQuiz(this, false)" class="p-md rounded border border-light-outline-variant hover:border-light-primary font-mono text-center">1/4</button>
+                    <button onclick="checkLessonQuiz(this, true)" class="p-md rounded border border-light-outline-variant hover:border-light-primary font-mono text-center">-1/4</button>
+                    <button onclick="checkLessonQuiz(this, false)" class="p-md rounded border border-light-outline-variant hover:border-light-primary font-mono text-center">-3/4</button>
+                  </div>
+                  <p id="lesson-quiz-feedback" class="hidden font-label text-label-md"></p>
+                </div>
+              </div>
+
+              <div class="space-y-lg">
+                <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                  <h3 class="font-title text-title-lg text-light-secondary">أهداف ومرفقات الدرس</h3>
+                  <ul class="text-body-md text-light-on-surface-variant space-y-xs">
+                    <li>• تعريف العدد النسبي وشروط المقام.</li>
+                    <li>• تمثيل الكسور الموجبة والسالبة على خط الأعداد.</li>
+                  </ul>
+                  <button onclick="showToast('تم فتح ملخص PDF داخل عارض المنصة الآمن', 'info')" class="w-full py-sm rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container transition flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span><span>عرض ملخص الدرس (داخل المنصة)</span>
+                  </button>
+                  <button onclick="switchStudentTab('ai', 'اشرح لي كيف أمثل -1/4 على خط الأعداد بطريقة مبسطة')" class="w-full py-sm rounded bg-light-primary text-white font-label text-label-md hover:bg-light-secondary transition flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-[18px]">smart_toy</span><span>اسأل المساعد الذكي عن هذا الدرس</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: SKILLS DEVELOPMENT (SEPARATE SUBSCRIPTION) -->
+          <section id="st-tab-skills" class="view-section space-y-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-secondary">قسم تنمية المهارات (مستقل عن المناهج)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">يضم تحديات التعليم، مهارات التعلم التراكمية بنظام الإتقان، والكورسات الإضافية.</p>
+              </div>
+              <span id="skills-page-status" class="px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">حالة الاشتراك: غير مشترك (معاينة مجانية فقط)</span>
+            </div>
+
+            <!-- 3 Categories -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+              <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm">
+                <span class="material-symbols-outlined text-[28px] text-light-tertiary">lightbulb</span>
+                <h3 class="font-title text-title-lg text-light-secondary">تحديات التعليم</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">محتوى يعالج تحديات التركيز، قلق الاختبارات، وبناء عادات المذاكرة.</p>
+                <span class="inline-block font-label text-label-sm text-light-tertiary">المقدمة مفتوحة للمعاينة</span>
+              </div>
+              <div class="bg-white rounded-md border border-light-tertiary/40 p-xl space-y-sm">
+                <span class="material-symbols-outlined text-[28px] text-light-tertiary">psychology</span>
+                <h3 class="font-title text-title-lg text-light-secondary">مهارات التعلم</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">مسار مستمر: التلخيص النشط ← الربط الذهني ← حل المشكلات.</p>
+                <span class="inline-block font-label text-label-sm text-light-tertiary">يتطلب إتقان المهارة للانتقال</span>
+              </div>
+              <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm">
+                <span class="material-symbols-outlined text-[28px] text-light-tertiary">library_add</span>
+                <h3 class="font-title text-title-lg text-light-secondary">كورسات إضافية</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">مساحة مخصصة للدورات المهارية والتطبيقية الإضافية.</p>
+                <span class="inline-block font-label text-label-sm text-light-on-surface-variant">تُفعّل مع اشتراك المهارات</span>
+              </div>
+            </div>
+
+            <!-- Skill Pathway & Mastery Rule -->
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-secondary">مسار مهارات التعلم — قاعدة الإتقان</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">لا ينتقل الطالب إلى المهارة التالية إلا بعد إتقان المهارة الحالية وتقييمها.</p>
+                </div>
+                <button id="skills-gate-btn" onclick="activateSkillsSubDemo()" class="px-lg py-sm rounded bg-light-tertiary text-white font-label text-label-lg hover:opacity-90 transition">
+                  تفعيل اشتراك تنمية المهارات (محاكاة)
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="p-lg rounded bg-light-surface border border-light-tertiary/40 space-y-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-secondary">1. التلخيص النشط</span>
+                    <span class="px-sm py-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">معاينة مفتوحة</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">مقدمة وتدريب أولي متاح قبل الاشتراك.</p>
+                </div>
+                <div id="skill-step-2" class="p-lg rounded bg-light-surface border border-light-outline-variant opacity-75 space-y-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-secondary">2. الاسترجاع الذكي</span>
+                    <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">lock</span><span>مقفل</span></span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">يتطلب اشتراك المهارات + إتقان المهارة 1.</p>
+                </div>
+                <div class="p-lg rounded bg-light-surface border border-light-outline-variant opacity-60 space-y-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-secondary">3. التفكير التحليلي</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">lock</span><span>يتطلب المهارة 2</span></span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">يُفتح تلقائياً عند اعتماد الإتقان.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: AI ASSISTANT -->
+          <section id="st-tab-ai" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md border-b border-light-outline-variant pb-md">
+                <div class="flex items-center gap-md">
+                  <span class="w-3xl h-3xl rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined">smart_toy</span></span>
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-secondary">المساعد الذكي للتعلم</h2>
+                    <p class="font-label text-label-sm text-light-on-surface-variant">يدعم الفهم، يولّد أسئلة تدريبية، ويشرح بطرق متنوعة (لا يحل محل المعلم).</p>
+                  </div>
+                </div>
+                <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">مرتبط بدرس: الأعداد النسبية</span>
+              </div>
+
+              <div id="ai-chat-box" class="bg-light-surface rounded-md border border-light-outline-variant p-lg space-y-md max-h-[340px] overflow-y-auto">
+                <div class="flex items-start gap-sm">
+                  <span class="w-xl h-xl rounded-full bg-light-primary text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">smart_toy</span></span>
+                  <div class="bg-white border border-light-outline-variant rounded-md p-md max-w-2xl text-body-md">
+                    أهلاً يوسف! أنا جاهز لمساعدتك في درس <strong>الأعداد النسبية</strong> أو أي نقطة تحتاج لتبسيطها. اختر أحد الاقتراحات بالأسفل أو اكتب سؤالك.
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-sm">
+                <button onclick="sendAiPrompt('اشرح لي الدرس بطريقة أبسط')" class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:bg-light-secondary-container transition">اشرح لي الدرس بطريقة أبسط</button>
+                <button onclick="sendAiPrompt('أعطني 3 أسئلة تدريبية مع الحل')" class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:bg-light-secondary-container transition">أعطني 3 أسئلة تدريبية</button>
+                <button onclick="sendAiPrompt('ما الأخطاء الشائعة في مقارنة الكسور السالبة؟')" class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm hover:bg-light-secondary-container transition">أخطاء الكسور السالبة</button>
+              </div>
+
+              <form onsubmit="handleAiForm(event)" class="flex gap-sm">
+                <input id="ai-input" type="text" placeholder="اكتب سؤالك هنا..." class="flex-1 rounded border-light-outline-variant font-body text-body-md" />
+                <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">إرسال</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: SCHEDULE -->
+          <section id="st-tab-schedule" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-secondary">جدولي الدراسي الأسبوعي</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">تكليفات المدرسة والمعلم تظهر للقراءة فقط، ويمكنك إضافة أوقات دراستك الشخصية.</p>
+                </div>
+                <button onclick="addPersonalStudyTask()" class="px-lg py-sm rounded bg-light-primary text-white font-label text-label-md">+ إضافة وقت دراسة شخصي</button>
+              </div>
+              <div id="schedule-list" class="space-y-sm">
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <div><div class="font-title text-title-md">واجب الأعداد النسبية (تكليف المعلم — للقراءة فقط)</div><div class="font-label text-label-sm text-light-on-surface-variant">الأربعاء 06:00 مساءً</div></div>
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">مطلوب</span>
+                </div>
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                  <div><div class="font-title text-title-md">اختبار العلوم — الوحدة الأولى</div><div class="font-label text-label-sm text-light-on-surface-variant">الخميس 04:00 مساءً</div></div>
+                  <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">مجدول</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: PROGRESS -->
+          <section id="st-tab-progress" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-secondary">التقدم والملف التعليمي</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">سجل التقييمات، المهارات المتقنة، ونقاط التحسين المقترحة.</p>
+                </div>
+                <button onclick="showToast('تم تجهيز نسخة تقرير التقدم PDF', 'success')" class="px-lg py-sm rounded border border-light-outline-variant text-light-secondary font-label text-label-md hover:bg-light-surface">تصدير تقرير PDF</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">متوسط التقييمات</div><div class="font-headline text-headline-lg text-light-secondary tabular-nums">86%</div></div>
+                <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">الدروس المنجزة</div><div class="font-headline text-headline-lg text-light-secondary tabular-nums">12 / 18</div></div>
+                <div class="p-lg rounded bg-light-surface border border-light-outline-variant"><div class="font-label text-label-md text-light-on-surface-variant">نقطة تحتاج تعزيزاً</div><div class="font-title text-title-md text-warning mt-xs">مقارنة الكسور السالبة</div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: LIBRARY -->
+          <section id="st-tab-library" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+              <h2 class="font-headline text-headline-md text-light-secondary">المكتبة التعليمية</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">جميع الملخصات والملفات المتاحة حسب اشتراكاتك النشطة (للعرض داخل المنصة).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="p-md rounded border border-light-outline-variant flex items-center justify-between">
+                  <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-light-primary">picture_as_pdf</span><span>ملخص الوحدة الأولى — الرياضيات</span></div>
+                  <button onclick="showToast('جاري عرض الملف داخل المنصة', 'info')" class="font-label text-label-md text-light-primary hover:underline">فتح</button>
+                </div>
+                <div class="p-md rounded border border-light-outline-variant flex items-center justify-between">
+                  <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-light-primary">picture_as_pdf</span><span>مراجعة خواص المادة — العلوم</span></div>
+                  <button onclick="showToast('جاري عرض الملف داخل المنصة', 'info')" class="font-label text-label-md text-light-primary hover:underline">فتح</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: SUBSCRIPTIONS (INDEPENDENT) -->
+          <section id="st-tab-subscriptions" class="view-section space-y-lg">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-secondary">إدارة الاشتراكات المنفصلة</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">كل قسم يمتلك اشتراكاً مستقلاً وتاريخ انتهاء خاصاً وتجديداً يدوياً فقط. عند الانتهاء تبقى بياناتك وتقدمك محفوظة.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+              <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-title text-title-lg text-light-secondary">المناهج التعليمية</h3>
+                  <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">نشط</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">ينتهي في: <span class="font-mono">2027/06/30</span> (مغطى بتعاقد المدرسة)</p>
+                <div class="font-label text-label-sm text-light-on-surface-variant">التجديد اليدوي متاح قبل انتهاء المدة.</div>
+              </div>
+              <div class="bg-white rounded-md border border-light-tertiary/40 p-xl space-y-md">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-title text-title-lg text-light-secondary">تنمية المهارات</h3>
+                  <span id="sub-skills-badge" class="px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">غير مشترك</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">اشتراك منفصل يشمل تحديات التعليم، مهارات التعلم، والكورسات الإضافية.</p>
+                <button onclick="activateSkillsSubDemo()" class="px-lg py-sm rounded bg-light-tertiary text-white font-label text-label-md">تفعيل / تجديد يدوي</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT TAB: SETTINGS & ONE-DEVICE POLICY -->
+          <section id="st-tab-settings" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <h2 class="font-headline text-headline-md text-light-secondary">الملف الشخصي وسياسة الجهاز الواحد</h2>
+              <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-sm">
+                <div class="flex items-center gap-sm font-title text-title-md text-light-secondary">
+                  <span class="material-symbols-outlined text-light-primary">devices</span>
+                  <span>الجهاز المعتمد الحالي: Chrome على Windows (مفعل)</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">لحماية الحسابات، يرتبط حساب الطالب بجهاز واحد فقط. عند الحاجة لتغيير الجهاز يلزم إرسال طلب وموافقة الدعم الفني.</p>
+                <button onclick="showToast('تم إرسال طلب تغيير الجهاز إلى الدعم الفني بنجاح', 'success')" class="px-lg py-sm rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container transition">طلب تغيير الجهاز من الدعم الفني</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- 3. TEACHER WORKSPACE                                                  -->
+  <!-- ===================================================================== -->
+  <div id="context-teacher" class="workspace-shell min-h-screen bg-light-surface">
+    <div id="teacher-backdrop" onclick="toggleMobileSidebar('teacher')" class="hidden fixed inset-0 bg-light-secondary/40 z-40 lg:hidden"></div>
+
+    <aside id="teacher-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-light-surface-container border-l border-light-outline-variant p-lg flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between pb-lg border-b border-light-outline-variant">
+          <div class="flex items-center gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار نماء" class="w-3xl h-3xl rounded object-contain bg-white" onerror="this.style.display='none'" />
+            <div><div class="font-title text-title-lg text-light-secondary">نماء</div><div class="font-label text-label-sm text-light-on-surface-variant">مساحة المعلم</div></div>
+          </div>
+          <button onclick="toggleMobileSidebar('teacher')" class="lg:hidden"><span class="material-symbols-outlined">close</span></button>
+        </div>
+
+        <nav class="flex flex-col gap-xs">
+          <button onclick="switchTeacherTab('dashboard')" data-tr-nav="dashboard" class="tr-nav-item flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>لوحة المعلم</span></button>
+          <button onclick="switchTeacherTab('assignments')" data-tr-nav="assignments" class="tr-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">assignment</span><span>الواجبات والاختبارات</span></button>
+          <button onclick="switchTeacherTab('submissions')" data-tr-nav="submissions" class="tr-nav-item flex items-center justify-between px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px]">rate_review</span><span>التسليمات والمراجعة</span></span>
+            <span class="px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md">14</span>
+          </button>
+          <button onclick="switchTeacherTab('attendance')" data-tr-nav="attendance" class="tr-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">upload_file</span><span>رفع كشف الحضور</span></button>
+        </nav>
+      </div>
+      <div class="p-md rounded bg-light-surface border border-light-outline-variant text-label-sm">
+        <div class="font-semibold text-light-secondary">نطاق الفصول المسندة</div>
+        <div class="text-light-on-surface-variant">3 فصول • الأول الإعدادي</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button onclick="toggleMobileSidebar('teacher')" class="lg:hidden w-3xl h-3xl rounded border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md lg:text-headline-lg text-light-secondary">أهلاً، أ. سارة محمود</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">معلمة الرياضيات • مدرسة النيل الخاصة • الصف الأول الإعدادي</p>
+            </div>
+          </div>
+          <button onclick="switchTeacherTab('assignments')" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+            <span class="material-symbols-outlined text-[18px]">add_task</span><span>إنشاء واجب أو اختبار</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- TEACHER DASHBOARD -->
+          <section id="tr-tab-dashboard" class="view-section active space-y-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                <div class="font-label text-label-md text-light-on-surface-variant">الفصول المسندة</div>
+                <div class="font-headline text-headline-md text-light-secondary tabular-nums">3 فصول • 84 طالباً</div>
+                <p class="font-body text-body-md text-light-on-surface-variant">متوسط التفاعل الأسبوعي في الرياضيات 82%.</p>
+              </article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                <div class="font-label text-label-md text-light-on-surface-variant">تسليمات بانتظار المراجعة</div>
+                <div class="font-headline text-headline-md text-light-secondary tabular-nums">14 تسليماً</div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">يحتاج مراجعة</span>
+              </article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+                <div class="font-label text-label-md text-light-on-surface-variant">مؤشرات الصعوبات التعليمية</div>
+                <div class="font-title text-title-lg text-light-secondary">5 طلاب يحتاجون دعماً</div>
+                <p class="font-body text-body-md text-light-on-surface-variant">رصد النظام تكرار أخطاء مقارنة الكسور السالبة في فصل 1/ب.</p>
+              </article>
+            </div>
+
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-secondary">أحدث التسليمات للمراجعة</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">الملاحظات الفردية مرئية للمعلم وإدارة المدرسة فقط ولا تظهر للطالب.</p>
+                </div>
+                <button onclick="switchTeacherTab('submissions')" class="font-label text-label-md text-light-primary hover:underline">عرض الكل</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+                      <th class="py-sm px-md">الطالب</th><th class="py-sm px-md">الفصل</th><th class="py-sm px-md">النشاط</th><th class="py-sm px-md">الحالة</th><th class="py-sm px-md">الإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="py-md px-md">يوسف أحمد علي</td><td class="py-md px-md font-mono">1 / أ</td><td class="py-md px-md">واجب الأعداد النسبية</td>
+                      <td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">بانتظار المراجعة</span></td>
+                      <td class="py-md px-md"><button onclick="switchTeacherTab('submissions')" class="font-label text-label-md text-light-primary hover:underline">مراجعة</button></td>
+                    </tr>
+                    <tr>
+                      <td class="py-md px-md">مريم خالد حسن</td><td class="py-md px-md font-mono">1 / ب</td><td class="py-md px-md">تمارين خط الأعداد</td>
+                      <td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">بانتظار المراجعة</span></td>
+                      <td class="py-md px-md"><button onclick="switchTeacherTab('submissions')" class="font-label text-label-md text-light-primary hover:underline">مراجعة</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TEACHER: ASSIGNMENT BUILDER -->
+          <section id="tr-tab-assignments" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <h2 class="font-headline text-headline-md text-light-secondary">إنشاء واجب أو اختبار جديد</h2>
+              <form onsubmit="handleTeacherAssignment(event)" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div>
+                  <label class="block font-label text-label-md mb-xs">عنوان الواجب / الاختبار</label>
+                  <input required type="text" placeholder="مثال: تمارين جمع الأعداد النسبية" class="w-full rounded border-light-outline-variant" />
+                </div>
+                <div>
+                  <label class="block font-label text-label-md mb-xs">الفصل المستهدف</label>
+                  <select class="w-full rounded border-light-outline-variant"><option>فصل 1 / أ</option><option>فصل 1 / ب</option><option>جميع الفصول المسندة</option></select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-label text-label-md mb-xs">التعليمات للطلاب</label>
+                  <textarea rows="3" placeholder="اكتب خطوات الحل المطلوبة..." class="w-full rounded border-light-outline-variant"></textarea>
+                </div>
+                <div class="md:col-span-2 flex justify-end gap-sm">
+                  <button type="button" onclick="showToast('تم حفظ المسودة بنجاح', 'info')" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-md">حفظ كمسودة</button>
+                  <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg">نشر للطلاب</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- TEACHER: SUBMISSIONS & PRIVATE NOTES -->
+          <section id="tr-tab-submissions" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <h2 class="font-headline text-headline-md text-light-secondary">مراجعة التسليمات وإضافة ملاحظة خاصة</h2>
+              <div class="p-lg rounded bg-light-surface border border-light-outline-variant space-y-md">
+                <div class="flex flex-wrap justify-between gap-sm">
+                  <div><strong class="text-light-secondary">يوسف أحمد علي (فصل 1 / أ)</strong> — واجب الأعداد النسبية</div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">تاريخ التسليم: أمس</span>
+                </div>
+                <div class="p-md rounded bg-white border border-light-outline-variant font-body text-body-md">
+                  إجابة الطالب: العدد -1/4 أكبر من -1/2 لأنه أقرب إلى الصفر على خط الأعداد.
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                  <div>
+                    <label class="block font-label text-label-md mb-xs">التقييم والتغذية الراجعة (تظهر للطالب)</label>
+                    <input type="text" value="إجابة صحيحة وممتازة يا يوسف!" class="w-full rounded border-light-outline-variant" />
+                  </div>
+                  <div>
+                    <label class="block font-label text-label-md mb-xs">ملاحظة خاصة داخلية (للمعلم وإدارة المدرسة فقط)</label>
+                    <input type="text" placeholder="لا تظهر للطالب أبداً..." class="w-full rounded border-light-outline-variant" />
+                  </div>
+                </div>
+                <div class="flex justify-end">
+                  <button onclick="showToast('تم اعتماد المراجعة وحفظ الملاحظة الخاصة', 'success')" class="px-xl py-sm rounded bg-success text-white font-label text-label-md">حفظ المراجعة</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TEACHER: ATTENDANCE EXCEL UPLOAD -->
+          <section id="tr-tab-attendance" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+              <h2 class="font-headline text-headline-md text-light-secondary">رفع كشف الحضور (Excel)</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">لا يتضمن النظام تتبع حضور مباشر؛ يتم رفع ملف Excel الشهري لمعالجة النسب داخل تقارير الفصل.</p>
+              <div class="border-2 border-dashed border-light-outline-variant rounded-md p-2xl text-center space-y-md">
+                <span class="material-symbols-outlined text-[40px] text-light-primary">upload_file</span>
+                <div class="font-title text-title-md">اسحب ملف Excel هنا أو اضغط للاختيار</div>
+                <button onclick="showToast('تم التحقق من ملف attendance_dec.xlsx واحتساب النسب', 'success')" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-md">رفع ومعالجة الملف (محاكاة)</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- 4. SCHOOL ADMIN WORKSPACE                                             -->
+  <!-- ===================================================================== -->
+  <div id="context-school" class="workspace-shell min-h-screen bg-light-surface">
+    <div id="school-backdrop" onclick="toggleMobileSidebar('school')" class="hidden fixed inset-0 bg-light-secondary/40 z-40 lg:hidden"></div>
+
+    <aside id="school-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-light-surface-container border-l border-light-outline-variant p-lg flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between pb-lg border-b border-light-outline-variant">
+          <div class="flex items-center gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار نماء" class="w-3xl h-3xl rounded object-contain bg-white" onerror="this.style.display='none'" />
+            <div><div class="font-title text-title-lg text-light-secondary">نماء</div><div class="font-label text-label-sm text-light-on-surface-variant">إدارة المدرسة</div></div>
+          </div>
+          <button onclick="toggleMobileSidebar('school')" class="lg:hidden"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <nav class="flex flex-col gap-xs">
+          <button onclick="switchSchoolTab('dashboard')" data-sc-nav="dashboard" class="sc-nav-item flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">apartment</span><span>لوحة المدرسة</span></button>
+          <button onclick="switchSchoolTab('excel')" data-sc-nav="excel" class="sc-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">table_view</span><span>الاستيراد الجماعي Excel</span></button>
+          <button onclick="switchSchoolTab('requests')" data-sc-nav="requests" class="sc-nav-item flex items-center gap-md px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">edit_note</span><span>طلبات تحديث المحتوى</span></button>
+        </nav>
+      </div>
+      <div class="p-md rounded bg-light-surface border border-light-outline-variant text-label-sm">
+        <div class="font-semibold text-success">عقد سنوي نشط</div>
+        <div class="font-mono text-light-on-surface-variant">2027/08/31</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button onclick="toggleMobileSidebar('school')" class="lg:hidden w-3xl h-3xl rounded border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md lg:text-headline-lg text-light-secondary">مدرسة النيل الخاصة — لوحة الإدارة</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">مدير المدرسة / مسؤول تكنولوجيا المعلومات: م. طارق المنشاوي</p>
+            </div>
+          </div>
+          <button onclick="switchSchoolTab('excel')" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+            <span class="material-symbols-outlined text-[18px]">upload_file</span><span>استيراد بيانات Excel</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto">
+
+          <section id="sc-tab-dashboard" class="view-section active space-y-xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-xl">
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">إجمالي الطلاب</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">340</div><span class="font-label text-label-sm text-light-on-surface-variant">12 فصلاً</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">المعلمون النشطون</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">18</div><span class="font-label text-label-sm text-light-on-surface-variant">موزعون على المواد</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">حالة التعاقد</span><div><span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">نشط — المناهج</span></div><span class="font-label text-label-sm text-light-on-surface-variant">سعة: 400 طالب</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">متوسط التحصيل</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">81%</div><span class="font-label text-label-sm text-light-on-surface-variant">+4% هذا الشهر</span></article>
+            </div>
+          </section>
+
+          <!-- SCHOOL: BULK EXCEL IMPORT WIZARD -->
+          <section id="sc-tab-excel" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-light-secondary">الاستيراد الجماعي لبيانات الطلاب والمعلمين (Excel)</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">معاينة الصفوف وتقارير الأخطاء والتكرار قبل الاعتماد النهائي.</p>
+                </div>
+                <button onclick="showToast('تم تحميل القالب المعتمد Excel', 'info')" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-md">تحميل القالب المعتمد</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+                      <th class="py-sm px-md">رقم الصف</th><th class="py-sm px-md">الاسم</th><th class="py-sm px-md">الفصل</th><th class="py-sm px-md">حالة التحقق</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr><td class="py-md px-md font-mono">1</td><td class="py-md px-md">أحمد حسام الدين</td><td class="py-md px-md font-mono">1 / أ</td><td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">صالح للاستيراد</span></td></tr>
+                    <tr><td class="py-md px-md font-mono">2</td><td class="py-md px-md">سلمى أشرف محمد</td><td class="py-md px-md font-mono text-error">فارغ</td><td class="py-md px-md"><span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">خطأ: الفصل مطلوب</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex flex-wrap justify-end gap-md pt-md border-t border-light-outline-variant">
+                <button onclick="showToast('تم استيراد الصفوف الصالحة جزئياً وتصدير أكواد الدخول', 'success')" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg">اعتماد الاستيراد الجزئي وتوليد الأكواد</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCHOOL: CONTENT UPDATE REQUESTS -->
+          <section id="sc-tab-requests" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+              <h2 class="font-headline text-headline-md text-light-secondary">طلبات تحديث المحتوى (ترسل لإدارة الشركة)</h2>
+              <form onsubmit="event.preventDefault(); showToast('تم إرسال طلب تحديث المحتوى لفريق نماء للمراجعة', 'success')" class="space-y-md">
+                <input required type="text" placeholder="مرجع الدرس أو الملف المطلوب تحديثه" class="w-full rounded border-light-outline-variant" />
+                <textarea required rows="3" placeholder="سبب التعديل المطلوب..." class="w-full rounded border-light-outline-variant"></textarea>
+                <button type="submit" class="px-xl py-sm rounded bg-light-primary text-white font-label text-label-lg">إرسال الطلب</button>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- 5. COMPANY ADMIN WORKSPACE                                            -->
+  <!-- ===================================================================== -->
+  <div id="context-company" class="workspace-shell min-h-screen bg-light-surface">
+    <div id="company-backdrop" onclick="toggleMobileSidebar('company')" class="hidden fixed inset-0 bg-light-secondary/40 z-40 lg:hidden"></div>
+
+    <aside id="company-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-light-surface-container border-l border-light-outline-variant p-lg flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between pb-lg border-b border-light-outline-variant">
+          <div class="flex items-center gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByRCSxhRZCNJ3MjhnfeRQys1aKH7YtfwxQqIQtKUEgtm-ga4eyk3noJfcc0NZOOrQRIdQ48oIlx6myiFrE7j-0ooEXoyS4CzSXJPJKZNuTbDsxNQYWjLhnjSuDynDKVguUOLdMzj-tGEXLoN5HfrI1K7AKsJwcZrB6bT_wQYZzkev7BnaldpCIEUriNEsKkKfIzwCXcSDG8jzybim8GpWWhmx94pK_idm6eq2z0mk_yt440TywfwIlGl7E" alt="شعار نماء" class="w-3xl h-3xl rounded object-contain bg-white" onerror="this.style.display='none'" />
+            <div><div class="font-title text-title-lg text-light-secondary">نماء</div><div class="font-label text-label-sm text-light-on-surface-variant">إدارة الشركة</div></div>
+          </div>
+          <button onclick="toggleMobileSidebar('company')" class="lg:hidden"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <nav class="flex flex-col gap-xs">
+          <button onclick="switchCompanyTab('dashboard')" data-co-nav="dashboard" class="co-nav-item flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-right"><span class="material-symbols-outlined text-[20px]">monitoring</span><span>لوحة الشركة</span></button>
+          <button onclick="switchCompanyTab('approval')" data-co-nav="approval" class="co-nav-item flex items-center justify-between px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>اعتماد المحتوى</span></span>
+            <span id="co-pending-count" class="px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md">2</span>
+          </button>
+          <button onclick="switchCompanyTab('tickets')" data-co-nav="tickets" class="co-nav-item flex items-center justify-between px-md py-sm rounded text-light-on-surface hover:bg-light-primary-container font-label text-label-lg text-right">
+            <span class="flex items-center gap-md"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>تذاكر الدعم والأجهزة</span></span>
+            <span class="px-sm rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-md">4</span>
+          </button>
+        </nav>
+      </div>
+      <div class="p-md rounded bg-light-surface border border-light-outline-variant text-label-sm">
+        <div class="font-semibold text-light-secondary">سجل التدقيق مفعل</div>
+        <div class="text-light-on-surface-variant">حوكمة فريق الشركة</div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container border-b border-light-outline-variant px-lg lg:px-2xl py-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button onclick="toggleMobileSidebar('company')" class="lg:hidden w-3xl h-3xl rounded border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined">menu</span></button>
+            <div>
+              <h1 class="font-headline text-headline-md lg:text-headline-lg text-light-secondary">مركز العمليات والحوكمة — نماء</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">متابعة العقود المدرسية، اعتماد المحتوى، الاشتراكات المنفصلة، وطلبات الدعم الفني.</p>
+            </div>
+          </div>
+          <button onclick="showToast('تم فتح نموذج إضافة عقد مدرسة جديد', 'info')" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">
+            <span class="material-symbols-outlined text-[18px]">add_business</span><span>إضافة عقد مدرسة</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg lg:px-2xl py-xl lg:py-2xl">
+        <div class="max-w-6xl mx-auto">
+
+          <section id="co-tab-dashboard" class="view-section active space-y-xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-xl">
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">المدارس المتعاقدة</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">14</div><span class="font-label text-label-sm text-light-on-surface-variant">عقود سنوية سارية</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">اشتراكات المناهج</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">1,280</div><span class="font-label text-label-sm text-light-on-surface-variant">أفراد + مدارس</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">اشتراكات المهارات</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">645</div><span class="font-label text-label-sm text-light-on-surface-variant">اشتراك مستقل</span></article>
+              <article class="bg-white rounded-md border border-light-outline-variant p-xl space-y-sm"><span class="font-label text-label-md text-light-on-surface-variant">تذاكر الدعم</span><div class="font-headline text-headline-lg text-light-secondary tabular-nums">9</div><span class="font-label text-label-sm text-light-on-surface-variant">تشمل 4 طلبات أجهزة</span></article>
+            </div>
+          </section>
+
+          <!-- COMPANY: CONTENT APPROVAL WORKFLOW -->
+          <section id="co-tab-approval" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-lg">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-secondary">سير عمل مراجعة واعتماد المحتوى</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">لا يُنشر أي درس أو مسار للطلاب قبل موافقة المراجع المختص وتوثيق سجل الإصدارات.</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+                      <th class="py-sm px-md">المحتوى</th><th class="py-sm px-md">القسم</th><th class="py-sm px-md">الحالة</th><th class="py-sm px-md">إجراء المراجع</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="py-md px-md">فيديو: جمع وطرح الأعداد النسبية</td>
+                      <td class="py-md px-md">المناهج التعليمية</td>
+                      <td class="py-md px-md"><span id="approval-status-1" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">قيد المراجعة</span></td>
+                      <td class="py-md px-md flex gap-xs">
+                        <button onclick="approveContent(1, true)" class="px-md py-xs rounded bg-success text-white font-label text-label-sm">اعتماد ونشر</button>
+                        <button onclick="approveContent(1, false)" class="px-md py-xs rounded border border-error text-error font-label text-label-sm">طلب تعديل</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-md px-md">مسار: التغلب على تشتت الانتباه</td>
+                      <td class="py-md px-md text-light-tertiary">تنمية المهارات</td>
+                      <td class="py-md px-md"><span id="approval-status-2" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">قيد المراجعة</span></td>
+                      <td class="py-md px-md flex gap-xs">
+                        <button onclick="approveContent(2, true)" class="px-md py-xs rounded bg-success text-white font-label text-label-sm">اعتماد ونشر</button>
+                        <button onclick="approveContent(2, false)" class="px-md py-xs rounded border border-error text-error font-label text-label-sm">طلب تعديل</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- COMPANY: SUPPORT & DEVICE CHANGE APPROVAL -->
+          <section id="co-tab-tickets" class="view-section space-y-lg">
+            <div class="bg-white rounded-md border border-light-outline-variant p-xl space-y-md">
+              <h2 class="font-headline text-headline-md text-light-secondary">تذاكر الدعم وطلبات تغيير الجهاز</h2>
+              <div class="p-lg rounded bg-light-surface border border-light-outline-variant flex flex-wrap items-center justify-between gap-md">
+                <div>
+                  <div class="font-title text-title-md">طلب فك ارتباط الجهاز — طالب فردي (0109XXXX12)</div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant">السبب: استبدال الهاتف الشخصي (سياسة الجهاز الواحد)</div>
+                </div>
+                <button onclick="showToast('تمت الموافقة على تغيير الجهاز وتسجيل العملية في سجل التدقيق', 'success')" class="px-lg py-sm rounded bg-light-primary text-white font-label text-label-md">الموافقة على تغيير الجهاز</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- AUTHENTICATION & ONBOARDING MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-light-secondary/50 flex items-center justify-center p-lg">
+    <div class="bg-white rounded-lg border border-light-outline-variant max-w-lg w-full p-xl space-y-lg shadow-xl">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-md">
+        <h2 id="auth-modal-title" class="font-headline text-headline-md text-light-secondary">تسجيل الدخول إلى نماء</h2>
+        <button onclick="closeAuthModal()" class="text-light-on-surface-variant hover:text-light-secondary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div class="flex gap-xs bg-light-surface p-xs rounded">
+        <button onclick="setAuthMode('signin')" id="auth-tab-signin" class="flex-1 py-xs rounded font-label text-label-md bg-white text-light-secondary shadow-sm">دخول برقم الهاتف</button>
+        <button onclick="setAuthMode('school-code')" id="auth-tab-school" class="flex-1 py-xs rounded font-label text-label-md text-light-on-surface-variant">كود المدرسة</button>
+        <button onclick="setAuthMode('signup')" id="auth-tab-signup" class="flex-1 py-xs rounded font-label text-label-md text-light-on-surface-variant">طالب جديد</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-md">
+        <div id="auth-field-name" class="hidden">
+          <label class="block font-label text-label-md mb-xs">الاسم الكامل للطالب</label>
+          <input type="text" placeholder="مثال: يوسف أحمد" class="w-full rounded border-light-outline-variant" />
+        </div>
+        <div id="auth-field-grade" class="hidden">
+          <label class="block font-label text-label-md mb-xs">الصف الدراسي</label>
+          <select class="w-full rounded border-light-outline-variant"><option>الصف الأول الإعدادي (الإصدار الحالي)</option></select>
+        </div>
+        <div id="auth-field-phone">
+          <label class="block font-label text-label-md mb-xs">رقم الهاتف</label>
+          <input type="tel" placeholder="010XXXXXXXX" class="w-full rounded border-light-outline-variant" />
+        </div>
+        <div id="auth-field-code" class="hidden">
+          <label class="block font-label text-label-md mb-xs">كود الطالب المدرسي</label>
+          <input type="text" placeholder="NAMAA-NILE-1042" class="w-full rounded border-light-outline-variant font-mono" />
+        </div>
+        <button type="submit" class="w-full py-sm rounded bg-light-primary text-white font-label text-label-lg hover:bg-light-secondary transition">متابعة إلى المنصة</button>
+      </form>
+
+      <div class="pt-md border-t border-light-outline-variant text-center space-y-sm">
+        <span class="block font-label text-label-sm text-light-on-surface-variant">أو انتقل مباشرة لاستعراض مساحات الأدوار الأخرى:</span>
+        <div class="flex justify-center gap-sm flex-wrap">
+          <button onclick="closeAuthModal(); switchContext('teacher')" class="px-md py-xs rounded border border-light-outline-variant text-label-sm hover:bg-light-surface">مساحة المعلم</button>
+          <button onclick="closeAuthModal(); switchContext('school')" class="px-md py-xs rounded border border-light-outline-variant text-label-sm hover:bg-light-surface">إدارة المدرسة</button>
+          <button onclick="closeAuthModal(); switchContext('company')" class="px-md py-xs rounded border border-light-outline-variant text-label-sm hover:bg-light-surface">إدارة الشركة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE PROTOTYPE LOGIC                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    function switchContext(ctx, subTab) {
+      document.getElementById('context-public').style.display = ctx === 'public' ? 'flex' : 'none';
+      ['student', 'teacher', 'school', 'company'].forEach(role => {
+        const el = document.getElementById('context-' + role);
+        if (role === ctx) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+
+      document.querySelectorAll('.ctx-btn').forEach(btn => {
+        if (btn.dataset.ctxBtn === ctx) {
+          btn.classList.remove('bg-white/10');
+          btn.classList.add('bg-light-primary');
+        } else {
+          btn.classList.add('bg-white/10');
+          btn.classList.remove('bg-light-primary');
+        }
+      });
+
+      if (ctx === 'student' && subTab) switchStudentTab(subTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar(role) {
+      const sidebar = document.getElementById(role + '-sidebar');
+      const backdrop = document.getElementById(role + '-backdrop');
+      const isClosed = sidebar.classList.contains('translate-x-full');
+      if (isClosed) {
+        sidebar.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchStudentTab(tab, prefillAi) {
+      document.querySelectorAll('#context-student .view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('st-tab-' + tab);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.st-nav-item').forEach(btn => {
+        const active = btn.dataset.stNav === tab;
+        btn.classList.toggle('bg-light-primary-container', active);
+        btn.classList.toggle('text-light-on-primary-container', active);
+      });
+
+      if (tab === 'ai' && prefillAi) {
+        sendAiPrompt(prefillAi);
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      document.querySelectorAll('#context-teacher .view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tr-tab-' + tab).classList.add('active');
+      document.querySelectorAll('.tr-nav-item').forEach(btn => {
+        const active = btn.dataset.trNav === tab;
+        btn.classList.toggle('bg-light-primary-container', active);
+        btn.classList.toggle('text-light-on-primary-container', active);
+      });
+    }
+
+    function switchSchoolTab(tab) {
+      document.querySelectorAll('#context-school .view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sc-tab-' + tab).classList.add('active');
+      document.querySelectorAll('.sc-nav-item').forEach(btn => {
+        const active = btn.dataset.scNav === tab;
+        btn.classList.toggle('bg-light-primary-container', active);
+        btn.classList.toggle('text-light-on-primary-container', active);
+      });
+    }
+
+    function switchCompanyTab(tab) {
+      document.querySelectorAll('#context-company .view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('co-tab-' + tab).classList.add('active');
+      document.querySelectorAll('.co-nav-item').forEach(btn => {
+        const active = btn.dataset.coNav === tab;
+        btn.classList.toggle('bg-light-primary-container', active);
+        btn.classList.toggle('text-light-on-primary-container', active);
+      });
+    }
+
+    function setPreviewTab(type) {
+      const isLesson = type === 'lesson';
+      document.getElementById('preview-lesson-panel').classList.toggle('hidden', !isLesson);
+      document.getElementById('preview-skill-panel').classList.toggle('hidden', isLesson);
+      document.getElementById('preview-tab-lesson').className = isLesson
+        ? 'px-md py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md'
+        : 'px-md py-xs rounded bg-light-surface text-light-on-surface-variant font-label text-label-md';
+      document.getElementById('preview-tab-skill').className = !isLesson
+        ? 'px-md py-xs rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md'
+        : 'px-md py-xs rounded bg-light-surface text-light-on-surface-variant font-label text-label-md';
+    }
+
+    function checkLessonQuiz(btn, isCorrect) {
+      const fb = document.getElementById('lesson-quiz-feedback');
+      fb.classList.remove('hidden', 'text-success', 'text-error');
+      if (isCorrect) {
+        fb.textContent = 'إجابة صحيحة! -1/4 يقع تماماً بين -1/2 و 0 على خط الأعداد.';
+        fb.classList.add('text-success');
+      } else {
+        fb.textContent = 'حاول مرة أخرى! تذكر أن الكسور السالبة الأقرب للصفر تكون أكبر قيمة.';
+        fb.classList.add('text-error');
+      }
+    }
+
+    function activateSkillsSubDemo() {
+      document.getElementById('skills-page-status').textContent = 'حالة الاشتراك: نشط (اشتراك تنمية المهارات)';
+      document.getElementById('skills-page-status').className = 'px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
+      document.getElementById('home-skills-badge').innerHTML = '<span class="material-symbols-outlined text-[14px]">check_circle</span><span>اشتراك نشط</span>';
+      document.getElementById('home-skills-badge').className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
+      document.getElementById('home-skills-desc').textContent = 'الاشتراك نشط! يمكنك استكمال مهارات التعلم وتحديات التعليم.';
+      document.getElementById('sub-skills-badge').textContent = 'نشط';
+      document.getElementById('sub-skills-badge').className = 'px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      document.getElementById('skills-gate-btn').textContent = 'تم تفعيل اشتراك المهارات بنجاح';
+      document.getElementById('skill-step-2').classList.remove('opacity-75');
+      showToast('تم تفعيل اشتراك تنمية المهارات المنفصل يدوياً', 'success');
+    }
+
+    function sendAiPrompt(text) {
+      const box = document.getElementById('ai-chat-box');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'flex justify-end';
+      userMsg.innerHTML = `<div class="bg-light-primary text-white rounded-md p-md max-w-xl text-body-md">${text}</div>`;
+      box.appendChild(userMsg);
+
+      let reply = 'ممتاز! لتبسيط الفكرة: تخيل خط الأعداد مثل ميزان الحرارة؛ كلما تحركت يميناً باتجاه الصفر تزداد القيمة، فمثلاً -1/4 أقرب للصفر من -1/2 ولذلك هو أكبر. هل تريد سؤالاً تطبيقياً الآن؟';
+      if (text.includes('أسئلة')) {
+        reply = 'إليك 3 أسئلة تدريبية:\n1) رتب تصاعدياً: -1/2 ، 0 ، -3/4.\n2) اكتب عددين نسبيين بين 1/3 و 2/3.\n3) هل الصفر عدد نسبي؟ ولماذا؟';
+      }
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'flex items-start gap-sm';
+        botMsg.innerHTML = `<span class="w-xl h-xl rounded-full bg-light-primary text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">smart_toy</span></span><div class="bg-white border border-light-outline-variant rounded-md p-md max-w-2xl text-body-md whitespace-pre-line">${reply}</div>`;
+        box.appendChild(botMsg);
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+    }
+
+    function handleAiForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      if (!input.value.trim()) return;
+      sendAiPrompt(input.value.trim());
+      input.value = '';
+    }
+
+    function addPersonalStudyTask() {
+      const list = document.getElementById('schedule-list');
+      const item = document.createElement('div');
+      item.className = 'p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between';
+      item.innerHTML = '<div><div class="font-title text-title-md">مراجعة ذاتية — الرياضيات (مضاف بواسطة الطالب)</div><div class="font-label text-label-sm text-light-on-surface-variant">الجمعة 05:00 مساءً</div></div><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">خطة شخصية</span>';
+      list.appendChild(item);
+      showToast('تمت إضافة وقت دراسة شخصي إلى جدولك', 'success');
+    }
+
+    function handleTeacherAssignment(e) {
+      e.preventDefault();
+      showToast('تم نشر الواجب بنجاح للفصل المستهدف', 'success');
+      switchTeacherTab('dashboard');
+    }
+
+    function approveContent(id, approved) {
+      const el = document.getElementById('approval-status-' + id);
+      if (approved) {
+        el.textContent = 'معتمد ومنشور';
+        el.className = 'px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        showToast('تم اعتماد المحتوى ونشره وتحديث سجل التدقيق', 'success');
+      } else {
+        el.textContent = 'مُعاد للتعديل';
+        el.className = 'px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+        showToast('تم إرجاع المحتوى للمعد مع طلب التعديل', 'info');
+      }
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      setAuthMode(mode || 'signin');
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+    function setAuthMode(mode) {
+      const isSignup = mode === 'signup';
+      const isCode = mode === 'school-code';
+      document.getElementById('auth-field-name').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-field-grade').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-field-phone').classList.toggle('hidden', isCode);
+      document.getElementById('auth-field-code').classList.toggle('hidden', !isCode);
+      document.getElementById('auth-modal-title').textContent = isSignup ? 'إنشاء حساب طالب جديد' : (isCode ? 'الدخول بكود المدرسة' : 'تسجيل الدخول إلى نماء');
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      switchContext('student');
+      showToast('تم تسجيل الدخول إلى مساحة الطالب بنجاح', 'success');
+    }
+    function handleSupportSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('تم استلام طلب الدعم الفني بنجاح وسيتم الرد عليك قريباً', 'success');
+    }
+
+    function showToast(msg, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-success text-white' : 'bg-light-secondary text-white';
+      toast.className = `${bg} px-lg py-md rounded-md shadow-lg font-label text-label-md flex items-center gap-sm pointer-events-auto`;
+      toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">${type === 'success' ? 'check_circle' : 'info'}</span><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+  </script>
+</body>
+</html>
+
+ملخص التصميم والتوافق مع الملفات المرجعية (Design Alignment)
+
+تم بناء الموقع التعليمي المتكامل لمنصة نماء (Namaa) اعتماداً على الهوية البصرية
+وخريطة المنتج ومواصفات تجربة وواجهة المستخدم (UX & UI Design Specification
+وProduct Map) وقوالب لوحات التحكم العربية (RTL):
+
+1.  نظام التصميم والألوان (Section 6):
+
+      - استخدام لوحة الألوان المعتمدة بالكامل: الأزرق الداكن #123B70 للبنية
+        والعناوين، الأزرق الأساسي #0878C9 للإجراءات الرئيسية والمناهج، التركواز
+        #12AEB3 / #00696C لهوية قسم تنمية المهارات، والذهبي #F2A51A للإبراز
+        المحدود، مع خط Cairo للواجهة العربية وInter للأرقام والأكواد.
+      - عدم الاعتماد على اللون وحده في الحالات (استخدام شارات نصية وأيقونات
+        واضحة في كل الحالات).
+
+2.  الموقع العام (Section 3.1 & 5.1):
+
+      - صفحة تعريفية كاملة باللغة العربية (dir="rtl") تشمل: التعريف بالمنصة، كيف
+        تعمل، الفصل الواضح بين المناهج التعليمية وتنمية المهارات، معاينة مجانية
+        تفاعلية لدرس ومقدمة مهارية، هيكل الباقات القابل للاعتماد دون نشر أسعار
+        وهمية، مركز الدعم الفني، ونموذج تسجيل ودخول يدعم الطالب الفردي وطالب
+        المدرسة بالكود.
+
+3.  مساحات العمل الأربع التفاعلية (Section 3.2 – 3.5 & 4):
+
+      - مساحة الطالب: تلتزم بوضع المناهج التعليمية وتنمية المهارات كعنصرين
+        رئيسيين منفصلين في القائمة الجانبية وبصلاحيات اشتراك مستقلة تماماً
+        (تجديد يدوي، وحفظ التقدم عند الانتهاء)، بالإضافة إلى صفحة الدرس، المساعد
+        الذكي التفاعلي، الجدول الدراسي، التقدم، المكتبة، وإعدادات سياسة الجهاز
+        الواحد.
+      - مساحة المعلم: تشمل الفصول المسندة، إنشاء الواجبات والاختبارات، مراجعة
+        التسليمات مع ملاحظات خاصة داخلية لا تظهر للطالب، ورفع كشف الحضور (Excel)
+        دون تتبع حضور مباشر.
+      - مساحة إدارة المدرسة: تشمل مؤشرات المدرسة، الاستيراد الجماعي (Excel) مع
+        معاينة أخطاء الصفوف والاعتماد الجزئي، وطلبات تحديث المحتوى.
+      - مساحة إدارة الشركة: تشمل المؤشرات التشغيلية، سير عمل مراجعة واعتماد
+        المحتوى قبل النشر، وتذاكر الدعم الفني وطلبات تغيير الأجهزة.
+      - الالتزام الكامل بقيد النطاق (Scope guardrail): لا يوجد حساب أو لوحة تحكم
+        لولي الأمر في هذا الإصدار.
